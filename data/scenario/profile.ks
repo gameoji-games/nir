@@ -1,0 +1,875 @@
+
+; NIR ユーザープロフィール
+; プロフィールアイコン拡大表示対応
+
+[clearfix]
+[cm]
+[layopt layer="message" visible=false]
+
+[call storage="characters.ks"]
+[call storage="time.ks"]
+[call storage="notification_system.ks"]
+
+[html left="0" top="0"]
+
+<style>
+
+.nir-profile-page {
+    position:absolute;
+    left:0;
+    top:0;
+    width:720px;
+    height:var(--nir-height,1280px);
+    background:#141C29;
+    color:#EEEEEE;
+    font-family:sans-serif;
+    pointer-events:auto;
+}
+
+.nir-profile-header {
+    position:absolute;
+    top:20px;
+    left:25px;
+    width:670px;
+    height:80px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.nir-user-back {
+    position:absolute;
+    left:0;
+    width:65px;
+    height:65px;
+    border:none;
+    border-radius:16px;
+    background:#202D40;
+    color:#EEEEEE;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+
+.nir-profile-scroll {
+    position:absolute;
+    top:115px;
+    left:0;
+    width:720px;
+    height:calc(1165px + var(--nir-extra-height,0px));
+    overflow-y:auto;
+    overflow-x:hidden;
+    touch-action:pan-y;
+}
+
+.nir-profile-card {
+    margin:0 25px 25px;
+    background:#202D40;
+    border-radius:26px;
+    overflow:hidden;
+}
+
+.nir-profile-cover {
+    position:relative;
+    width:100%;
+    height:224px;
+    overflow:hidden;
+}
+
+.nir-user-icon {
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.nir-profile-cover.nir-cover-expandable {
+    cursor:pointer;
+}
+
+.nir-profile-card .nir-profile-details {
+    position:relative;
+    pointer-events:none;
+}
+
+.nir-profile-card .nir-profile-details > * {
+    pointer-events:auto;
+}
+
+.nir-profile-card .nir-user-icon {
+    position:relative;
+    margin-top:-65px;
+    border:5px solid #202D40;
+    box-sizing:border-box;
+}
+
+.nir-user-icon.nir-icon-expandable {
+    cursor:pointer;
+}
+
+.nir-profile-action {
+    flex:1;
+    height:70px;
+    padding:0;
+    border:none;
+    border-radius:16px;
+    font-family:sans-serif;
+    font-size:27px;
+    font-weight:bold;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.nir-profile-tabs {
+    display:flex;
+    gap:12px;
+    margin:0 25px 25px;
+}
+
+.nir-profile-tab {
+    flex:1;
+    height:65px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    color:#8D9BAE;
+    cursor:pointer;
+}
+
+.nir-profile-post {
+    margin:0 25px 20px;
+    padding:25px;
+    background:#202D40;
+    border-radius:24px;
+}
+
+.nir-small-avatar {
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.nir-profile-like {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+}
+
+/* アイコン拡大表示 */
+
+.nir-profile-image-viewer {
+    display:none;
+    position:absolute;
+    inset:0;
+    z-index:200;
+    background:rgba(0,0,0,0.94);
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    pointer-events:auto;
+    touch-action:none;
+}
+
+.nir-profile-expanded-image {
+    display:block;
+    width:auto;
+    height:auto;
+    max-width:660px;
+    max-height:calc(100% - 200px);
+    object-fit:contain;
+    user-select:none;
+    -webkit-user-select:none;
+    -webkit-user-drag:none;
+}
+
+.nir-profile-image-close {
+    position:absolute;
+    top:35px;
+    right:30px;
+    width:70px;
+    height:70px;
+    padding:0;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    color:#EEEEEE;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    z-index:201;
+}
+
+.nir-profile-image-close:active {
+    background:rgba(255,255,255,0.25);
+}
+
+</style>
+
+<div class="nir-profile-page" data-nir-responsive="profile">
+
+    <div class="nir-profile-header">
+
+        <button class="nir-user-back">
+
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                <path d="M15 5L8 12L15 19"/>
+
+            </svg>
+
+        </button>
+
+        <div style="font-size:32px;font-weight:bold;">
+            プロフィール
+        </div>
+
+    </div>
+
+    <div class="nir-profile-scroll">
+
+        <div class="nir-profile-card">
+
+            <div class="nir-profile-cover">
+
+                <div style="position:absolute;right:-40px;top:-100px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.07);"></div>
+
+                <div style="position:absolute;right:100px;bottom:-130px;width:270px;height:270px;border-radius:50%;background:rgba(255,255,255,0.05);"></div>
+
+            </div>
+
+            <div class="nir-profile-details" style="padding:25px;">
+
+                <div style="display:flex;align-items:center;gap:25px;">
+
+                    <div class="nir-user-icon"></div>
+
+                    <div style="flex:1;min-width:0;">
+
+                        <div class="nir-user-name" style="font-size:35px;font-weight:bold;overflow-wrap:anywhere;"></div>
+
+                        <div class="nir-user-id" style="margin-top:8px;font-size:23px;color:#8D9BAE;"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="nir-user-bio" style="margin-top:30px;font-size:25px;line-height:1.6;overflow-wrap:anywhere;"></div>
+
+                <div style="display:flex;margin-top:30px;padding:25px 0;border-top:2px solid #2C3B50;border-bottom:2px solid #2C3B50;">
+
+                    <div style="flex:1;text-align:center;">
+
+                        <div class="nir-following-count" style="font-size:34px;font-weight:bold;"></div>
+
+                        <div style="margin-top:8px;font-size:22px;color:#8D9BAE;">
+                            フォロー
+                        </div>
+
+                    </div>
+
+                    <div style="flex:1;text-align:center;">
+
+                        <div class="nir-follower-count" style="font-size:34px;font-weight:bold;"></div>
+
+                        <div style="margin-top:8px;font-size:22px;color:#8D9BAE;">
+                            フォロワー
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div style="display:flex;gap:15px;margin-top:25px;">
+
+                    <button class="nir-profile-action nir-follow-button">
+                        フォロー
+                    </button>
+
+                    <button class="nir-profile-action nir-dm-button" style="background:#2C3B50;color:#78A9FF;gap:12px;">
+
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+
+                            <path d="M3 3h18v14H9l-6 4z"/>
+
+                        </svg>
+
+                        DM
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="nir-profile-tabs">
+
+            <div class="nir-profile-tab" data-tab="posts">
+                投稿
+            </div>
+
+            <div class="nir-profile-tab" data-tab="album">
+                アルバム
+            </div>
+
+            <div class="nir-profile-tab" data-tab="about">
+                自己紹介
+            </div>
+
+        </div>
+
+        <div class="nir-user-posts"></div>
+
+        <div class="nir-user-album" style="display:none;margin-top:65px;text-align:center;color:#8D9BAE;font-size:26px;">
+
+            まだ画像がありません
+
+        </div>
+
+        <div class="nir-user-about" style="display:none;margin:0 25px 25px;padding:30px;background:#202D40;border-radius:24px;">
+
+            <div class="nir-about-text" style="font-size:26px;line-height:1.7;overflow-wrap:anywhere;"></div>
+
+        </div>
+
+        <div style="height:30px;"></div>
+
+    </div>
+
+    <div class="nir-profile-image-viewer" role="dialog" aria-modal="true" aria-label="プロフィール画像" aria-hidden="true">
+
+        <button class="nir-profile-image-close" aria-label="画像を閉じる">
+
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+
+                <path d="M6 6L18 18M18 6L6 18"/>
+
+            </svg>
+
+        </button>
+
+        <img class="nir-profile-expanded-image" alt="プロフィール画像" draggable="false">
+
+    </div>
+
+</div>
+
+[endhtml]
+
+[iscript]
+
+(function() {
+
+    var state = TYRANO.kag.stat.f;
+
+    var page = $(".nir-profile-page").last();
+
+    if (!state.likes) {
+        state.likes = {};
+    }
+
+    var user = state.characters.find(function(c) {
+
+        return c.id === state.selected_user;
+
+    });
+
+    if (!user) {
+        user = state.characters[0];
+    }
+
+    var returnPage = state.current_page || "home";
+
+    var allowedPages = [
+        "home",
+        "notification",
+        "mypage",
+        "chat"
+    ];
+
+    if (allowedPages.indexOf(returnPage) === -1) {
+        returnPage = "home";
+    }
+
+    function setAvatar(element) {
+
+        element.empty();
+
+        element.css("background",user.color);
+
+        if (user.icon) {
+
+            element.append(
+
+                $("<img>").attr("src",user.icon).css({
+                    width:"100%",
+                    height:"100%",
+                    objectFit:"cover"
+                })
+
+            );
+
+        } else {
+
+            element.append(`
+
+                <svg width="65%" height="65%" viewBox="0 0 24 24" fill="none" stroke="#BBBBBB" stroke-width="1.5" stroke-linecap="round">
+
+                    <circle cx="12" cy="8" r="4"/>
+
+                    <path d="M4 21V19C4 12 20 12 20 19V21"/>
+
+                </svg>
+
+            `);
+
+        }
+
+    }
+
+    page.find(".nir-user-name").text(user.name);
+
+    page.find(".nir-user-id").text(
+        String.fromCharCode(64) + user.id
+    );
+
+    page.find(".nir-user-bio").text(user.bio);
+
+    page.find(".nir-about-text").text(user.bio);
+
+    page.find(".nir-following-count").text(user.following);
+
+    setAvatar(page.find(".nir-user-icon"));
+
+    page.find(".nir-profile-cover").css(
+        "background",
+        "linear-gradient(135deg,#344D75," +
+        user.color + ")"
+    );
+
+    if (user.cover) {
+
+        page.find(".nir-profile-cover").empty().css({
+            backgroundImage:"url('" + (user.id === "felt" ? "./data/nir_light/fgimage/felt_header.webp?v=7" : user.cover) + "')",
+            backgroundSize:"cover",
+            backgroundPosition:"center"
+        });
+
+    }
+
+    // アイコン拡大表示
+
+    var imageViewer =
+        page.find(".nir-profile-image-viewer");
+
+    var expandedImage =
+        page.find(".nir-profile-expanded-image");
+
+    var profileIcon =
+        page.find(".nir-user-icon");
+
+    var profileScroll =
+        page.find(".nir-profile-scroll");
+
+    var viewerOpen = false;
+
+    var previousOverflow = "";
+    var viewerTrigger = profileIcon;
+    var profileCover = page.find(".nir-profile-cover");
+
+    function openImageViewer(src, label, trigger) {
+
+        if (!src || viewerOpen) {
+            return;
+        }
+
+        viewerOpen = true;
+        viewerTrigger = trigger;
+
+        previousOverflow =
+            profileScroll[0].style.overflowY;
+
+        profileScroll.css("overflow-y","hidden");
+
+        expandedImage.attr({
+            src:src,
+            alt:user.name + "の" + label
+        });
+
+        imageViewer
+            .attr("aria-hidden","false")
+            .css("display","flex");
+
+        page.find(".nir-profile-image-close").focus();
+
+    }
+
+    function closeImageViewer() {
+
+        if (!viewerOpen) {
+            return;
+        }
+
+        viewerOpen = false;
+
+        imageViewer
+            .hide()
+            .attr("aria-hidden","true");
+
+        expandedImage.removeAttr("src");
+
+        profileScroll[0].style.overflowY =
+            previousOverflow;
+
+        viewerTrigger.focus();
+
+    }
+
+    if (user.icon) {
+
+        profileIcon
+            .addClass("nir-icon-expandable")
+            .attr({
+                role:"button",
+                tabindex:"0",
+                "aria-label":user.name + "のアイコンを拡大"
+            })
+            .on("click",function(e) {
+
+                e.stopPropagation();
+
+                openImageViewer(user.icon, "アイコン", profileIcon);
+
+            })
+            .on("keydown",function(e) {
+
+                if (e.key === "Enter" || e.key === " ") {
+
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    openImageViewer(user.icon, "アイコン", profileIcon);
+
+                }
+
+            });
+
+    }
+
+    if (user.cover) {
+        profileCover.addClass("nir-cover-expandable").attr({
+            role:"button", tabindex:"0", "aria-label":user.name + "のヘッダー画像を拡大"
+        }).on("click",function(e) {
+            e.stopPropagation();
+            openImageViewer(user.cover, "ヘッダー画像", profileCover);
+        }).on("keydown",function(e) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                e.stopPropagation();
+                openImageViewer(user.cover, "ヘッダー画像", profileCover);
+            }
+        });
+    }
+
+    // 背景をタップすると閉じる
+
+    imageViewer.on("click",function(e) {
+
+        e.stopPropagation();
+
+        if (e.target === this) {
+
+            closeImageViewer();
+
+        }
+
+    });
+
+    // 画像自体のタップでは閉じない
+
+    expandedImage.on("click",function(e) {
+
+        e.stopPropagation();
+
+    });
+
+    // 閉じるボタン
+
+    page.find(".nir-profile-image-close")
+        .on("click",function(e) {
+
+            e.stopPropagation();
+
+            closeImageViewer();
+
+        });
+
+    // MacのEscapeキーにも対応
+
+    imageViewer.on("keydown",function(e) {
+
+        if (e.key === "Escape") {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            closeImageViewer();
+
+        }
+
+        if (e.key === "Tab") {
+
+            e.preventDefault();
+
+            page.find(".nir-profile-image-close").focus();
+
+        }
+
+    });
+
+    // フォロー機能
+
+    function updateFollowButton() {
+
+        page.find(".nir-follow-button").text(
+            user.followed ? "フォロー中" : "フォロー"
+        ).css({
+            background:user.followed
+                ? "#2C3B50"
+                : "#78A9FF",
+
+            color:user.followed
+                ? "#78A9FF"
+                : "#141C29"
+        });
+
+        page.find(".nir-follower-count").text(
+            user.followers + (user.followed ? 1 : 0)
+        );
+
+    }
+
+    updateFollowButton();
+
+    page.find(".nir-follow-button").on("click",function(e) {
+
+        e.stopPropagation();
+
+        user.followed = !user.followed;
+        TYRANO.kag.nirNotification.scheduleFollowback(user);
+        TYRANO.kag.nirSave.autosave("follow");
+        updateFollowButton();
+
+    });
+
+    // 攻略対象だけDMを表示
+
+    if (!user.romance) {
+
+        page.find(".nir-dm-button").hide();
+
+    } else {
+
+        page.find(".nir-dm-button").on("click",function(e) {
+
+            e.stopPropagation();
+
+            state.selected_user = user.id;
+
+            TYRANO.kag.ftag.startTag("jump",{
+                storage:"talk.ks"
+            });
+
+        });
+
+    }
+
+    // 投稿一覧
+
+    var userPosts = state.posts.filter(function(post) {
+
+        return post.user === user.id;
+
+    });
+
+    if (userPosts.length === 0) {
+
+        page.find(".nir-user-posts").append(
+
+            $("<div>").css({
+                textAlign:"center",
+                marginTop:"65px",
+                fontSize:"26px",
+                color:"#8D9BAE"
+            }).text("まだ投稿がありません")
+
+        );
+
+    }
+
+    userPosts.forEach(function(post) {
+
+        var item = $(`
+            <div class="nir-profile-post">
+
+                <div style="display:flex;align-items:center;gap:15px;">
+
+                    <div class="nir-small-avatar"></div>
+
+                    <div style="flex:1;">
+
+                        <div class="nir-post-name" style="font-size:27px;font-weight:bold;"></div>
+
+                        <div class="nir-post-time" style="margin-top:5px;font-size:20px;color:#8D9BAE;"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="nir-post-body" style="margin-top:22px;font-size:27px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;"></div>
+
+                <div style="margin-top:22px;display:flex;align-items:center;gap:35px;">
+                    <span class="nir-profile-like"><span class="nir-profile-heart" style="font-size:34px;line-height:38px;"></span><span class="nir-profile-like-count" style="font-size:23px;"></span></span>
+                    <span style="display:inline-flex;align-items:center;gap:8px;color:#8D9BAE;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11C21 5 17 2 12 2C6 2 2 6 2 11C2 14 3 16 5 18L3 22L10 20C17 21 21 17 21 11Z"/></svg><span class="nir-profile-comments" style="font-size:23px;"></span></span>
+
+                </div>
+
+            </div>
+        `);
+
+        setAvatar(item.find(".nir-small-avatar"));
+
+        item.find(".nir-post-name").text(user.name);
+
+        item.find(".nir-post-time").text(TYRANO.kag.nirTime.postLabel(post));
+
+        item.find(".nir-post-body").text(post.body);
+
+        var like = item.find(".nir-profile-like");
+
+        function updateLike() {
+
+            like.find(".nir-profile-heart").text(state.likes[post.id] ? "♥" : "♡");
+            like.find(".nir-profile-like-count").text((post.baseLikes || 0) + (state.likes[post.id] ? 1 : 0));
+            like.css(
+                "color",
+                state.likes[post.id]
+                    ? "#EF6680"
+                    : "#8D9BAE"
+            );
+
+        }
+
+        updateLike();
+        item.find(".nir-profile-comments").text(post.baseComments || 0);
+
+        like.on("click",function(e) {
+
+            e.stopPropagation();
+
+            state.likes[post.id] =
+                !state.likes[post.id];
+
+            updateLike();
+            if(TYRANO.kag.nirSave) TYRANO.kag.nirSave.autosave("like");
+
+        });
+
+        page.find(".nir-user-posts").append(item);
+
+    });
+
+    // タブ切り替え
+
+    function showProfileTab(tab) {
+
+        page.find(".nir-profile-tab").css({
+            background:"transparent",
+            color:"#8D9BAE",
+            fontWeight:"normal"
+        });
+
+        page.find(".nir-profile-tab").filter(function() {
+
+            return $(this).attr("data-tab") === tab;
+
+        }).css({
+            background:"#2C3B50",
+            color:"#78A9FF",
+            fontWeight:"bold"
+        });
+
+        page.find(".nir-user-posts").hide();
+
+        page.find(".nir-user-album").hide();
+
+        page.find(".nir-user-about").hide();
+
+        if (tab === "posts") {
+
+            page.find(".nir-user-posts").show();
+
+        } else if (tab === "album") {
+
+            page.find(".nir-user-album").show();
+
+        } else {
+
+            page.find(".nir-user-about").show();
+
+        }
+
+    }
+
+    page.find(".nir-profile-tab").on("click",function(e) {
+
+        e.stopPropagation();
+
+        showProfileTab($(this).attr("data-tab"));
+
+    });
+
+    showProfileTab("posts");
+
+    // 元の画面へ戻る
+
+    page.find(".nir-user-back").on("click",function(e) {
+
+        e.stopPropagation();
+
+        if (viewerOpen) {
+
+            closeImageViewer();
+
+            return;
+
+        }
+
+        TYRANO.kag.ftag.startTag("jump",{
+            storage:returnPage + ".ks"
+        });
+
+    });
+
+})();
+
+[endscript]
+
+[s]
