@@ -524,7 +524,7 @@
 
         try {
 
-            audio = new Audio(
+            audio = NIRAudio.createAudio(
                 "./data/sound/" + file
             );
 
