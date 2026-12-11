@@ -105,9 +105,12 @@
     color:#EEEEEE !important;
     border:1px solid #ffffff80 !important;
 }
+
+.nir-title-gate {position:absolute;inset:0;z-index:20;pointer-events:auto;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:white;font:36px serif;letter-spacing:5px;cursor:pointer;padding-top:440px;text-shadow:0 2px 8px #000;}
+.nir-title-wait .nir-title-audio,.nir-title-wait .nir-title-message {visibility:hidden;}
 </style>
 
-<div class="nir-title-page">
+<div class="nir-title-page nir-title-wait">
 
     <div class="nir-title-art"></div>
     <button type="button" class="nir-title-audio" onclick="NIRAudio.open(null, 'title')">音声設定</button>
@@ -129,7 +132,14 @@
 
 [endhtml]
 [iscript]
-NIRAudio.title();
+(function(){
+var page=document.querySelector('.nir-title-page');
+if(window.nirTitleEntered){page.classList.remove('nir-title-wait');NIRAudio.title();return;}
+var gate=document.createElement('button');gate.type='button';gate.className='nir-title-gate';gate.innerHTML='<span>TAP TO START</span>';page.appendChild(gate);
+if(gate.firstElementChild.animate && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)){gate.firstElementChild.animate([{opacity:1},{opacity:0.4},{opacity:1}],{duration:2000,iterations:Infinity,easing:"ease-in-out"});}
+var style=document.createElement('style');style.textContent='.nir-title-register,.nir-title-login,.nir-title-gallery{visibility:hidden!important;pointer-events:none!important}';page.appendChild(style);
+gate.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(window.nirTitleEntered)return;window.nirTitleEntered=true;NIRAudio.start();NIRAudio.title();style.remove();gate.remove();page.classList.remove('nir-title-wait');document.querySelectorAll('.nir-title-register,.nir-title-login,.nir-title-gallery,.nir-title-audio,.nir-title-message').forEach(function(el){if(el.animate)el.animate([{opacity:0},{opacity:1}],{duration:450});});});
+})();
 [endscript]
 
 [glink text="はじめから" x="60" y="810" width="600" height="82" size="29" color="white" name="nir-title-register" target="*register"]
