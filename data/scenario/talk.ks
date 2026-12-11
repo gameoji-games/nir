@@ -483,13 +483,13 @@
     var scheduleModal = null;
     function askSchedule(message, options) {
         if(scheduleModal) return;
-        var overlay=$("<div>").css({position:"absolute",inset:0,zIndex:9999,background:"rgba(0,0,0,.75)",display:"flex",alignItems:"center",justifyContent:"center"});
+        var overlay=$("<div>").addClass("nir-talk-modal").css({position:"absolute",inset:0,zIndex:9999,background:"rgba(0,0,0,.75)",display:"flex",alignItems:"center",justifyContent:"center"});
         var panel=$("<div>").css({width:"84%",background:kozin?"#252926":"#233044",borderRadius:"24px",padding:"28px",color:"#fff",fontSize:"27px"});
         panel.append($("<div>").css({fontWeight:"bold",marginBottom:"20px"}).text("予定の確認"));
         panel.append($("<div>").css({marginBottom:"24px",whiteSpace:"pre-wrap"}).text(message));
         options.forEach(function(o){
             var button=$("<button type='button'>").css({display:"block",width:"100%",padding:"18px",marginTop:"14px",background:kozin?"#287b50":"#35679C",color:"white",border:0,borderRadius:"12px",fontSize:"26px"}).text(o.label).prop("disabled",true);
-            button.on("click",function(e){e.stopPropagation();e.preventDefault();if(!isActive() || scheduleModal!==overlay)return;overlay.remove();scheduleModal=null;o.run();});
+            button.on("click",function(e){e.stopPropagation();e.preventDefault();if(!isActive() || scheduleModal!==overlay)return;overlay.remove();scheduleModal=null;if(/^(戻る|閉じる|キャンセル|保留する)$/.test(o.label))NIRAudio.select();else if(o.label!=="音声設定")NIRAudio.short(o.label==="交換する"?"next":"choice");o.run();});
             panel.append(button);
         });
         overlay.on("click",function(e){e.stopPropagation();});
@@ -788,6 +788,7 @@
     function addMessage(sender,text) {
 
         if (sender === "player") {
+            NIRAudio.short("send");
             gameTime.advance(1);
         }
 
@@ -1160,6 +1161,7 @@
 
             e.stopPropagation();
 
+            if(isActive()&&!busy&&!transitioning)NIRAudio.short("next");
             openMeeting();
 
         });
@@ -1224,6 +1226,7 @@
 
             e.stopPropagation();
 
+            if(isActive()&&!busy&&!transitioning)NIRAudio.short("next");
             openDemoEnd();
 
         });
@@ -1330,6 +1333,7 @@
 
             e.stopPropagation();
 
+            if(isActive()&&!busy&&!transitioning)NIRAudio.short("next");
             openEnding();
 
         });
@@ -1371,8 +1375,8 @@
                 addMessage(user.id,exchangeLines[user.id] || "KOZINの連絡先を交換しませんか？");
                 auto();
             }
-            var accept=$('<button>').addClass('nir-talk-choice').text('連絡先を交換する').on('click',function(){askSchedule("交換するとこの相手の個別ルートへ進み、NIRには戻れません。",[{label:"交換する",run:function(){state.kozin_user=user.id;conversation.snsHistory=conversation.history;conversation.history=[];conversation.node="kozin_start";conversation.finished=false;conversation.introduced=false;conversation.event=null;conversation.pending=[];conversation.meetingDay=null;auto();leavePage();TYRANO.kag.ftag.startTag("jump",{storage:"kozin.ks"});}},{label:"戻る",run:function(){}}]);});
-            var defer=$('<button>').addClass('nir-talk-choice').text('今は保留する').on('click',function(){auto();leavePage();TYRANO.kag.ftag.startTag("jump",{storage:"chat.ks"});});
+            var accept=$('<button>').addClass('nir-talk-choice').text('連絡先を交換する').on('click',function(){NIRAudio.short('next');askSchedule("交換するとこの相手の個別ルートへ進み、NIRには戻れません。",[{label:"交換する",run:function(){state.kozin_user=user.id;conversation.snsHistory=conversation.history;conversation.history=[];conversation.node="kozin_start";conversation.finished=false;conversation.introduced=false;conversation.event=null;conversation.pending=[];conversation.meetingDay=null;auto();leavePage();TYRANO.kag.ftag.startTag("jump",{storage:"kozin.ks"});}},{label:"戻る",run:function(){}}]);});
+            var defer=$('<button>').addClass('nir-talk-choice').text('今は保留する').on('click',function(){NIRAudio.select();auto();leavePage();TYRANO.kag.ftag.startTag("jump",{storage:"chat.ks"});});
             page.find('.nir-talk-choices').append(accept,defer);
         } else if (canFinishDemo()) {
 
@@ -1404,14 +1408,14 @@
             var nextButton = $("<button>").addClass("nir-talk-demo-end").text("翌日の交流へ進む");
             nextButton.on("click",function(e) {
                 e.stopPropagation();
-                advanceStory({next:"day2"});
+                NIRAudio.short("next");advanceStory({next:"day2"});
             });
             page.find(".nir-talk-choices").append(nextButton);
 
         } else if (user.id === "moka" && conversation.event === "moka_call_followup_complete") {
             setStatus("次の交流へ進めます");
             var dateButton = $("<button>").addClass("nir-talk-demo-end").text("翌日の交流へ進む");
-            dateButton.on("click",function(e){e.stopPropagation();advanceStory({next:"date_invite"});});
+            dateButton.on("click",function(e){e.stopPropagation();NIRAudio.short("next");advanceStory({next:"date_invite"});});
             page.find(".nir-talk-choices").append(dateButton);
         } else if (conversation.event === "call_accepted" && !user.call_completed) {
             setStatus("着信を待っています");
@@ -1516,6 +1520,7 @@
 
                 if (choice.advanceOnly === true) {
 
+                    NIRAudio.short('next');
                     advanceStory(choice);
 
                     return;
@@ -1561,7 +1566,7 @@
 
                 auto();
                 updateCallButton();
-                if(kozin && routeScene() && routeScene().trigger==="auto" && !conversation.pending.length){busy=false;openMeeting();return;}
+                if(kozin && routeScene() && routeScene().trigger==="auto" && !conversation.pending.length){busy=false;NIRAudio.short("next");openMeeting();return;}
 
                 deliverPending();
 

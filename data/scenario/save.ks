@@ -481,6 +481,7 @@
 
         e.stopPropagation();
 
+        NIRAudio.select();
         closeConfirm();
 
     });
@@ -561,7 +562,7 @@
         if (!active || fromTitle) return;
 
         if (manager.save(slot)) {
-            NIRAudio.select();
+            NIRAudio.short('next');
 
             if(exitAfterSave){jump("title.ks");return;}
             renderSlots();
@@ -638,7 +639,7 @@
         var pages=Math.ceil(slots.length/3);
         var nav=page.find(".nir-save-pagination").empty();
         function navButton(label,target,disabled,selected){
-            $("<button type='button'>").text(label).prop("disabled",disabled).toggleClass("active",selected).on("click",function(e){e.stopPropagation();if(target===slotPage)return;NIRAudio.select();slotPage=target;renderSlots();}).appendTo(nav);
+            $("<button type='button'>").text(label).prop("disabled",disabled).toggleClass("active",selected).on("click",function(e){e.stopPropagation();if(target===slotPage)return;NIRAudio.short('tap');slotPage=target;renderSlots();}).appendTo(nav);
         }
         navButton("‹",slotPage-1,slotPage===0,false);
         for(var n=0;n<pages;n++)navButton(n+1,n,false,n===slotPage);
@@ -919,13 +920,14 @@
 
         e.stopPropagation();
 
-        NIRAudio.select();showMode($(this).attr("data-mode"));
+        NIRAudio.short('tap');showMode($(this).attr("data-mode"));
 
     });
 
     // 戻る
 
     page.find(".nir-save-back").on("click",function(e) {
+        NIRAudio.select();
 
         e.stopPropagation();
 

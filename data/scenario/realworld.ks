@@ -184,6 +184,7 @@
 
     </div>
 
+    <button class="nir-real-audio" style="position:absolute;top:105px;right:30px;z-index:20;padding:12px;background:#202c40;color:white;border:1px solid #526681;border-radius:12px;font-size:20px">音声設定</button>
     <button class="nir-real-save">セーブ・ロード</button>
     <div class="nir-real-panel">
 
@@ -328,13 +329,16 @@
     var active = true;
     var locked = false;
     var currentNode = null;
+    var previousLocation,previousNode;
     var audio = null;
 
+    page.find(".nir-real-audio").on("click",function(e){e.stopPropagation();if(isActive())NIRAudio.open();});
     page.find(".nir-real-save").on("click",function(e){
         e.stopPropagation();
         if(!isActive() || locked || !currentNode || progress.completed) return;
         active=false;
         stopAudio();
+        NIRAudio.scene(null,null,null);
         kag.nirSaveOrigin="realworld";
         kag.ftag.startTag("jump",{storage:"save.ks"});
     });
@@ -781,6 +785,7 @@
     // イベント終了
 
     function finishScene() {
+        NIRAudio.scene(null,null,null);
         var finalNode = scenario.nodes[progress.node];
         if (finalNode && finalNode.endingEvent) { state.kozin_user=user.id; conversation.event=finalNode.endingEvent; conversation.finished=true; conversation.meetingDay=null; progress.completed=true; state.current_page="home"; conversation.pending=[]; active=false; stopAudio(); kag.ftag.startTag("jump",{storage:"ending.ks"}); return; }
 
@@ -954,6 +959,43 @@
         // 変更された画像のみ更新
 
         renderVisuals();
+        if(user.id==='felt') {
+            var music=null,ambient=[],loc=progress.location||'',hour=gameTime.now().hour,minute=gameTime.now().minute||0;
+            if(loc==='ファミレス')ambient=['restaurant','sea_indoor'];
+            if(loc==='カラオケ')ambient=['karaoke'];
+            if(loc==='ショッピングモール')ambient=['mall'];
+            if(loc==='街')ambient=['road'];
+            var residential=hour<6||hour>=19||(hour===18&&minute>=30)?['night']:hour>=17?['higurashi','trees']:hour>=16?['crow','trees']:hour<9?['morning']:['trees'];
+            if(loc==='フェルトのアパート')ambient=residential;
+            if(/自宅/.test(loc))ambient=residential.map(function(n){return n+'_indoor';});
+            if(loc==='公園')ambient=hour>=19||(hour===18&&minute>=30)||hour<6?['night','trees']:hour>=16?['higurashi','trees','crow']:['trees','tsuku'];
+            if(sceneId==='route_02'&&(/^manners_(q|a|b)[123]$/.test(nodeId)||/^manners_outro[23]?$/.test(nodeId)))music='manners';
+            if(sceneId==='route_02'&&/^continue_end/.test(nodeId))music=null;
+            if(sceneId==='route_06'){
+                if(loc==='道路')ambient=hour>=19||(hour===18&&minute>=30)?['sea','night']:['sea','higurashi'];
+                if(['n2','n2_extra0','n2_extra1','n2_extra2'].indexOf(nodeId)>=0)ambient=['fire'];
+                if(loc==='アパート前')ambient=['fire','siren_near'];
+                if(nodeId==='n2_extra3')ambient=[];
+                if(['fire_stop','fire_cry','n3_extra5','n3_extra6'].indexOf(nodeId)>=0)music='fire_music';
+                if(['n4','n4_extra0','n4_extra1','n4_extra2'].indexOf(nodeId)>=0)music='sad';
+            }
+            if(sceneId==='route_07')music='love';
+            if(previousLocation!==undefined&&previousLocation!==loc)NIRAudio.stopWorld();
+            if(music)ambient=[];
+            // Restore indoor ambience explicitly after the manners game.
+            var afterManners=sceneId==='route_02'&&/^continue_end(?:_extra[0-9]+)?$/.test(nodeId);
+            if(afterManners){music=null;ambient=residential.map(function(n){return n+'_indoor';});}
+            NIRAudio.scene(page[0],music,ambient,afterManners?1.6:1);
+            var se=null;
+            if(previousLocation!==loc&&previousLocation!==undefined){if(/自宅/.test(loc))se='door_open';else if(/自宅/.test(previousLocation))se='door_close';else if(loc==='公園')se='walk_soil';else if(loc==='街'||loc==='道路')se='walk_asphalt';else if(loc==='カラオケ')se='walk_carpet';else if(loc==='ショッピングモール'||loc==='ファミレス')se='walk_floor';}
+            if(nodeId==='family_photo')se='shutter';
+            if(sceneId==='route_02'&&nodeId==='continue_end')se='dishes';
+            if(sceneId==='route_02'&&previousNode==='continue_end'&&nodeId!==previousNode)NIRAudio.stopWorld();
+            if(sceneId==='route_06'&&nodeId==='mel_hand_extra2')se='door_close';
+            if(sceneId==='route_06'&&nodeId==='fire_stop')se=null;
+            if(se&&previousNode!==nodeId)NIRAudio.world(se);
+            previousLocation=loc;previousNode=nodeId;
+        }
 
         // 内部識別子を表示名へ変換
 
@@ -1011,6 +1053,7 @@
 
                     locked = true;
 
+                    if(/^manners_[ab][123]$/.test(choice.next))NIRAudio.world(choice.next.charAt(8)==='a'?'correct':'wrong','operation');else NIRAudio.short('choice');
                     user.affection =
                         (user.affection || 0) +
                         (choice.affection || 0);
@@ -1054,7 +1097,7 @@
                 }
 
                 locked = true;
-
+                NIRAudio.short('next');
                 if (node.end) {
 
                     finishScene();

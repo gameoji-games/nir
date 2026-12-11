@@ -378,6 +378,7 @@
         e.stopPropagation();
 
         if (!active || confirming) return;
+        NIRAudio.select();
 
         active = false;
 
@@ -465,6 +466,7 @@
         e.stopPropagation();
 
         if (!active || confirming) return;
+        NIRAudio.short('next');
 
         var nickname =
             page.find(".nir-name-input").val().trim();
@@ -547,6 +549,7 @@
 
         // 既存データがなければそのまま開始
 
+        NIRAudio.start();
         startNewGame(nickname,pronoun);
 
     });
@@ -591,6 +594,7 @@
         var nickname = pendingNickname;
         var pronoun = pendingPronoun;
 
+        NIRAudio.start();
         startNewGame(nickname,pronoun);
 
     });

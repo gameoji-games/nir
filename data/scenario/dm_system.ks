@@ -86,7 +86,7 @@
                 try { kag.nirNotification.showDM(id,message); } catch(error) { console.error("NIR DM banner:",error); }
             }
             refresh();
-            if(pending(c)) c.receiveAfter=Date.now()+Math.min(4800,2400+String(c.pending[0]).length*65);
+            if(pending(c)) c.receiveAfter=Date.now()+Math.round(Math.min(4800,2400+String(c.pending[0]).length*65)*0.7);
             if(kag.nirSave) kag.nirSave.autosave("dm");
             if (pending(c)) schedule(id);
             else {

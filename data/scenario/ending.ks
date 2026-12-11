@@ -428,30 +428,7 @@
     }
 
     // BGM
-
-    if (ending.bgm) {
-
-        try {
-
-            audio = new Audio(
-                "./data/bgm/" + ending.bgm
-            );
-
-            audio.loop = true;
-
-            NIRAudio.track(audio,0.5,false);
-
-            var result = audio.play();
-
-            if (result && result.catch) {
-
-                result.catch(function(){});
-
-            }
-
-        } catch(error) {}
-
-    }
+    NIRAudio.scene(page[0], ["good","normal","bad"].indexOf(endingId)>=0 ? endingId : null, null);
 
     // フェードイン
 
@@ -484,6 +461,7 @@
         }
 
         active = false;
+        NIRAudio.scene(null,null,null);
 
         if (audio) {
 

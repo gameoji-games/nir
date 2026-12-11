@@ -686,6 +686,7 @@
     // 戻る
 
     page.find(".nir-gallery-back").on("click",function(e) {
+        NIRAudio.select();
 
         e.stopPropagation();
 

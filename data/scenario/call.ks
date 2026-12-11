@@ -285,6 +285,7 @@
 
     </div>
 
+    <button class="nir-call-settings" style="position:absolute;top:20px;right:20px;z-index:30;padding:12px;background:#2C3B50;color:white;border:0;border-radius:12px;font-size:22px">音声設定</button>
     <button class="nir-call-audio">
         音声 ON
     </button>
@@ -573,6 +574,7 @@
         stopAudio();
 
         if (!file) return;
+        if (loop) NIRAudio.stopOperations();
         if (loop && !NIRAudio.enabled()) return;
 
         if (!force && !state.voice_enabled) {
@@ -620,6 +622,7 @@
 
     updateAudioButton();
 
+    page.find(".nir-call-settings").on("click",function(e){e.stopPropagation();NIRAudio.open();});
     page.find(".nir-call-audio").on("click",function(e) {
 
         e.stopPropagation();
@@ -924,6 +927,7 @@
 
                 }
 
+                NIRAudio.short('choice');
                 if (!scenario.nodes[choice.next]) {
 
                     console.warn(
@@ -1014,7 +1018,7 @@
             }
 
             choiceLocked = true;
-
+            NIRAudio.short('choice');
             // 再接続の挨拶では好感度を変動させない
 
             showNode(resumeNodeId);
@@ -1041,6 +1045,7 @@
         stopAudio();
 
         phase = "connected";
+        NIRAudio.short("connect");
 
         seconds = 0;
         storySeconds = 0;
@@ -1092,6 +1097,7 @@
         if (!active) return;
 
         active = false;
+        NIRAudio.short("end");
 
         completed =
             success === true &&
@@ -1337,7 +1343,7 @@
         page.find(".nir-call-hangup-label").text("拒否");
 
         playAudio(
-            scenario.ringtone || "nir_ringtone.wav",
+            "nir_incoming.wav",
             true,
             true
         );

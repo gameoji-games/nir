@@ -41,9 +41,12 @@
     width:640px;
     text-align:center;
     font-size:30px;
-    font-weight:normal;
+    font-weight:600;
     letter-spacing:2px;
     color:#FFFFFF;
+    -webkit-text-stroke:0.65px rgba(25,17,20,.9);
+    paint-order:stroke fill;
+    text-shadow:0 1px 2px #171014,0 2px 5px rgba(0,0,0,.95),0 0 9px rgba(0,0,0,.65);
 }
 
 .nir-title-footer {
@@ -154,7 +157,7 @@ gate.addEventListener('click',function(e){e.preventDefault();e.stopPropagation()
 [clearfix]
 [cm]
 [iscript]
-NIRAudio.select();TYRANO.kag.nirGalleryOrigin="title";
+NIRAudio.short('tap');TYRANO.kag.nirGalleryOrigin="title";
 [endscript]
 [jump storage="ending_gallery.ks"]
 
@@ -175,7 +178,7 @@ NIRAudio.start();NIRAudio.stopTitle();
 
 [iscript]
 
-NIRAudio.select();TYRANO.kag.nirSaveOrigin = "title";
+NIRAudio.short('tap');TYRANO.kag.nirSaveOrigin = "title";
 
 [endscript]
 
