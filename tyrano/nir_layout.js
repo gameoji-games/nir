@@ -234,6 +234,17 @@
         };
     }
 
+    function standaloneInset(scale) {
+        const standalone = navigator.standalone === true ||
+            window.matchMedia('(display-mode: standalone)').matches;
+        const iphone = /iPhone|iPod/.test(navigator.userAgent);
+        const enabled = standalone && iphone;
+        document.documentElement.classList.toggle('nir-ios-standalone', enabled);
+        const inset = enabled ? Math.ceil(60 / scale) : 0;
+        document.documentElement.style.setProperty('--nir-standalone-bottom', inset + 'px');
+        return inset;
+    }
+
     function update(viewWidth, viewHeight) {
 
         const result = calculate(viewWidth, viewHeight);
@@ -241,6 +252,7 @@
         if (!result) return null;
 
         Object.assign(layout, result);
+        standaloneInset(result.scale);
 
         const root = document.documentElement;
 
@@ -622,7 +634,7 @@
         if (scroll) {
 
             const bottomSpace =
-                page.navigation ? 140 : 0;
+                page.navigation ? 140 + standaloneInset(result.scale) : 0;
 
             const scrollHeight =
                 result.height -
@@ -641,7 +653,7 @@
             setStyle(
                 navigation,
                 "top",
-                (result.height-140)+"px"
+                (result.height-140-standaloneInset(result.scale))+"px"
             );
         }
 

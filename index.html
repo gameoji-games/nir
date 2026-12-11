@@ -41,6 +41,26 @@
             --nir-height: 1280px;
             --nir-extra-height: 0px;
         }
+        /* iPhone home-screen mode only; coordinates are scaled by NirLayout. */
+        html.nir-ios-standalone .nir-real-panel {
+            bottom: 25px;
+            min-height: calc(300px + var(--nir-standalone-bottom, 0px));
+            max-height: calc(100% - 200px);
+            padding-bottom: calc(30px + var(--nir-standalone-bottom, 0px));
+            background: #141C29;
+        }
+        html.nir-ios-standalone .nir-talk-reply-panel {
+            bottom: 0;
+            height: calc(var(--nir-talk-panel-height, 450px) + var(--nir-standalone-bottom, 0px));
+            padding-bottom: calc(25px + var(--nir-standalone-bottom, 0px));
+        }
+        html.nir-ios-standalone .nir-talk-scroll {
+            bottom: calc(var(--nir-talk-panel-height, 450px) + var(--nir-standalone-bottom, 0px));
+        }
+        html.nir-ios-standalone .nir-navigation {
+            height: calc(140px + var(--nir-standalone-bottom, 0px)) !important;
+            padding-bottom: calc(18px + var(--nir-standalone-bottom, 0px)) !important;
+        }
     </style>
 
     <script src="./tyrano/libs/jquery-3.6.0.min.js"></script>
@@ -81,7 +101,7 @@
     <script src="./tyrano/lang.js"></script>
     <script src="./tyrano/libs.js"></script>
 
-    <script src="./tyrano/nir_layout.js?v=5"></script>
+    <script src="./tyrano/nir_layout.js?v=31"></script>
 
     <script src="./tyrano/tyrano.js"></script>
     <script src="./tyrano/tyrano.base.js"></script>
