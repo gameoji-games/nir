@@ -601,7 +601,7 @@
     var requested = {background:undefined, character:undefined};
 
     function visualURL(folder,filename) {
-        return "./data/nir_light/" + folder + "/" + filename.replace(/\.[^.]+$/,"") + ".webp?v=10";
+        return "./data/nir_light/" + folder + "/" + filename.replace(/\.[^.]+$/,"") + ".webp?v=13";
     }
     function loadVisual(url) {
         if (imageCache[url]) return imageCache[url];
@@ -679,6 +679,7 @@
             if (!isActive() || index >= urls.length) return;
             loadVisual(urls[index++]).promise.then(worker);
         }
+        worker();
         worker();
         worker();
     }

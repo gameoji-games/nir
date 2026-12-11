@@ -11,13 +11,14 @@
     var PREFIX = "nir_game_story_v2_";
     var VERSION = 1;
 
-    var MANUAL_SLOTS = 3;
+    var MANUAL_SLOTS = 11;
 
     var OLD_ID = "nagi";
 
     var NEW_ID = "felt";
 
     var lastError = "";
+    var savedSignature = null, savedSlot = null;
 
     var skipNextHomeAutosave = false;
 
@@ -747,6 +748,7 @@
     // ニューゲーム
 
     function newGame(nickname,pronoun) {
+        savedSignature=null;savedSlot=null;
 
         var history = getEndingHistory();
 
@@ -839,6 +841,13 @@
 
     }
 
+    function signature(snapshot) {
+        var copy=clone(snapshot);
+        delete copy.current_page;
+        delete copy.notification_sound_enabled;
+        return JSON.stringify(copy);
+    }
+    function isSaved(){return savedSignature!==null && savedSignature===signature(createSnapshot());}
     // セーブ
 
     function save(slot) {
@@ -888,10 +897,9 @@
 
             };
 
-            return writeData(
-                "slot_" + slot,
-                data
-            );
+            var ok=writeData("slot_"+slot,data);
+            if(ok && slot!=="auto"){savedSignature=signature(data.state);savedSlot=slot;}
+            return ok;
 
         } catch(error) {
 
@@ -1030,6 +1038,7 @@
             // ロード直後のホームでは保存しない
 
             skipNextHomeAutosave = true;
+            savedSignature=signature(createSnapshot());savedSlot=slot;
 
             return true;
 
@@ -1173,6 +1182,7 @@
     // セーブデータの削除
 
     function removeSlot(slot) {
+        if(slot===savedSlot){savedSignature=null;savedSlot=null;}
 
         lastError = "";
 
@@ -1207,6 +1217,7 @@
         version:VERSION,
 
         manualSlots:MANUAL_SLOTS,
+        isSaved:isSaved,
 
         newGame:newGame,
 

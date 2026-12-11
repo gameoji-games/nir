@@ -467,7 +467,7 @@
     if (user.cover) {
 
         page.find(".nir-profile-cover").empty().css({
-            backgroundImage:"url('" + (user.id === "felt" ? "./data/nir_light/fgimage/felt_header.webp?v=7" : user.cover) + "')",
+            backgroundImage:"url('" + (user.id === "felt" ? "./data/nir_light/fgimage/felt_header.webp?v=13" : user.cover) + "')",
             backgroundSize:"cover",
             backgroundPosition:"center"
         });

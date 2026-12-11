@@ -809,9 +809,20 @@
 
     function queueInterruptionMessage() {
 
-        var reaction = getInterruptionReaction(
-            progress.interruptions
-        );
+        var reaction = getInterruptionReaction(progress.interruptions);
+        if (user.id === "felt") {
+            // 通話履歴は現在の中断も含む。旧セーブの進行回数も考慮する。
+            var count = Math.max(progress.interruptions,
+                conversation.history.filter(function(item) {
+                    return item.type === "call" && item.interrupted === true;
+                }).length);
+            reaction = {
+                message: count >= 5
+                    ? "何度か通話が切れていますけど、通信環境は大丈夫ですか？"
+                    : count === 1 ? "あれ、切れましたけど" : "また切れましたけど",
+                affection: 0
+            };
+        }
 
         conversation.pending.push(
             reaction.message

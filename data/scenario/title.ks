@@ -26,39 +26,14 @@
     top:0;
     width:720px;
     height:100%;
-    background-image:linear-gradient(to bottom,rgba(20,28,41,0.08) 0%,rgba(20,28,41,0.05) 35%,rgba(20,28,41,0.65) 60%,#141C29 80%),url('./data/nir_light/bgimage/title.webp?v=7');
+    background-image:linear-gradient(to bottom,transparent 55%,rgba(18,12,15,.48) 100%),url('./data/nir_light/bgimage/title.webp?v=13');
     background-position:center center;
     background-size:cover;
     background-repeat:no-repeat;
 }
 
-.nir-title-logo {
-    position:absolute;
-    top:150px;
-    left:0;
-    width:720px;
-    text-align:center;
-    font-family:Arial,sans-serif;
-    font-size:108px;
-    font-weight:900;
-    letter-spacing:4px;
-    color:#FFFFFF;
-    text-shadow:0 4px 25px rgba(0,0,0,0.35);
-}
-
-.nir-title-catchcopy {
-    position:absolute;
-    top:290px;
-    left:0;
-    width:720px;
-    text-align:center;
-    font-size:24px;
-    font-weight:normal;
-    letter-spacing:3px;
-    color:#FFFFFF;
-    text-shadow:0 2px 10px rgba(0,0,0,0.6);
-}
-
+.nir-title-logo {position:absolute;top:260px;left:80px;width:560px;height:230px;object-fit:contain;}
+.nir-title-audio {position:absolute;right:24px;top:30px;pointer-events:auto;background:rgba(25,17,20,.65);color:white;border:1px solid #ffffff80;border-radius:4px;padding:12px 20px;font:24px serif;z-index:5;}
 .nir-title-message {
     position:absolute;
     bottom:500px;
@@ -68,7 +43,7 @@
     font-size:30px;
     font-weight:normal;
     letter-spacing:2px;
-    color:#DCE5F5;
+    color:#FFFFFF;
 }
 
 .nir-title-footer {
@@ -78,7 +53,7 @@
     width:720px;
     text-align:center;
     font-size:19px;
-    color:#8D9BAE;
+    color:#FFFFFF;
 }
 
 .nir-title-version {
@@ -88,7 +63,7 @@
     width:720px;
     text-align:center;
     font-size:17px;
-    color:#8D9BAE;
+    color:#FFFFFF;
 }
 
 .nir-title-register,
@@ -99,49 +74,44 @@
     height:82px !important;
     padding:0 !important;
     margin:0 !important;
-    border-radius:20px !important;
+    border-radius:4px !important;
     display:flex !important;
     align-items:center !important;
     justify-content:center !important;
     text-align:center !important;
     font-size:29px !important;
-    font-weight:bold !important;
-    font-family:sans-serif !important;
+    font-weight:normal !important;
+    font-family:serif !important;
     box-shadow:none !important;
 }
 
 .nir-title-register {
     top:calc(810px + var(--nir-extra-height,0px)) !important;
-    background:#78A9FF !important;
-    color:#141C29 !important;
-    border:2px solid #78A9FF !important;
+    background:rgba(25,17,20,.65) !important;
+    color:#FFFFFF !important;
+    border:1px solid #ffffff80 !important;
 }
 
 .nir-title-login {
     top:calc(910px + var(--nir-extra-height,0px)) !important;
-    background:#202D40 !important;
+    background:rgba(25,17,20,.65) !important;
     color:#EEEEEE !important;
-    border:2px solid #526681 !important;
+    border:1px solid #ffffff80 !important;
 }
 
 .nir-title-gallery {
     top:calc(1010px + var(--nir-extra-height,0px)) !important;
-    background:#202D40 !important;
+    background:rgba(25,17,20,.65) !important;
     color:#EEEEEE !important;
-    border:2px solid #526681 !important;
+    border:1px solid #ffffff80 !important;
 }
 </style>
 
 <div class="nir-title-page">
 
     <div class="nir-title-art"></div>
-    <button type="button" onclick="NIRAudio.open()" style="position:absolute;right:24px;top:30px;pointer-events:auto;background:#233044;color:white;border:1px solid #77889a;border-radius:12px;padding:12px 20px;font-size:24px;z-index:5">音声設定</button>
-
-    <div class="nir-title-logo">NIR</div>
-
-    <div class="nir-title-catchcopy">
-        ここから、誰かとつながる。
-    </div>
+    <button type="button" class="nir-title-audio" onclick="NIRAudio.open(null, 'title')">音声設定</button>
+    <img class="nir-title-logo" src="./data/nir_light/bgimage/title_logo.webp?v=13" alt="NIR — Normal Isn't Real">
 
     <div class="nir-title-message" style="top:calc(720px + var(--nir-extra-height,0px));bottom:auto;">
         あなたの日常に、新しい出会いを。
@@ -158,8 +128,11 @@
 </div>
 
 [endhtml]
+[iscript]
+NIRAudio.title();
+[endscript]
 
-[glink text="はじめる" x="60" y="810" width="600" height="82" size="29" color="white" name="nir-title-register" target="*register"]
+[glink text="はじめから" x="60" y="810" width="600" height="82" size="29" color="white" name="nir-title-register" target="*register"]
 
 [glink text="つづきから" x="60" y="910" width="600" height="82" size="29" color="transparent" name="nir-title-login" target="*login"]
 
@@ -171,7 +144,7 @@
 [clearfix]
 [cm]
 [iscript]
-TYRANO.kag.nirGalleryOrigin="title";
+NIRAudio.select();TYRANO.kag.nirGalleryOrigin="title";
 [endscript]
 [jump storage="ending_gallery.ks"]
 
@@ -180,6 +153,9 @@ TYRANO.kag.nirGalleryOrigin="title";
 [clearfix]
 [cm]
 
+[iscript]
+NIRAudio.start();NIRAudio.stopTitle();
+[endscript]
 [jump storage="register.ks"]
 
 *login
@@ -189,7 +165,7 @@ TYRANO.kag.nirGalleryOrigin="title";
 
 [iscript]
 
-TYRANO.kag.nirSaveOrigin = "title";
+NIRAudio.select();TYRANO.kag.nirSaveOrigin = "title";
 
 [endscript]
 

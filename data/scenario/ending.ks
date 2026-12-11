@@ -422,7 +422,7 @@
         page.find(".nir-ending-background").css(
             "background-image",
             "url('./data/nir_light/bgimage/" +
-            ending.background.replace(/\.[^.]+$/, "") + ".webp?v=7')"
+            ending.background.replace(/\.[^.]+$/, "") + ".webp?v=13')"
         );
 
     }

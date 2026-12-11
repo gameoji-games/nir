@@ -80,15 +80,18 @@
     bottom:110px;
     left:0;
     width:720px;
-    overflow-y:auto;
+    overflow-y:hidden;
     overflow-x:hidden;
-    touch-action:pan-y;
+    touch-action:manipulation;
     overscroll-behavior:contain;
 }
 
 .nir-save-card {
-    margin:0 30px 22px;
-    padding:25px;
+    margin:0;
+    padding:14px 20px;
+    min-height:0;
+    box-sizing:border-box;
+    display:flex;flex-direction:column;justify-content:center;
     border-radius:24px;
     background:#202D40;
 }
@@ -101,20 +104,21 @@
 }
 
 .nir-save-player {
-    margin-top:15px;
-    font-size:32px;
+    margin-top:4px;
+    font-size:28px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     font-weight:bold;
     overflow-wrap:anywhere;
 }
 
 .nir-save-game-time {
-    margin-top:10px;
-    font-size:25px;
+    margin-top:3px;
+    font-size:23px;
     color:#AAB6C9;
 }
 
 .nir-save-date {
-    margin-top:8px;
+    margin-top:3px;
     font-size:20px;
     color:#8D9BAE;
 }
@@ -128,12 +132,12 @@
 .nir-save-actions {
     display:flex;
     gap:15px;
-    margin-top:22px;
+    margin-top:8px;
 }
 
 .nir-save-action {
     flex:1;
-    min-height:65px;
+    min-height:48px;
     padding:10px;
     border:none;
     border-radius:15px;
@@ -284,6 +288,11 @@
     pointer-events:auto;
 }
 
+.nir-save-list{position:absolute;inset:0 30px 70px;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:12px;}
+.nir-save-pagination{position:absolute;bottom:5px;left:30px;width:660px;height:56px;display:flex;justify-content:center;gap:14px;}
+.nir-save-pagination button{width:66px;border:1px solid #526681;border-radius:12px;background:#202D40;color:#eee;font-size:28px;}
+.nir-save-pagination button.active{background:#344D75;color:#78A9FF;}
+.nir-save-pagination button:disabled{opacity:.35;}
 </style>
 
 <div class="nir-save-page" data-nir-responsive="save">
@@ -314,7 +323,7 @@
 
     <div class="nir-save-scroll">
 
-        <div class="nir-save-list"></div>
+        <div class="nir-save-list"></div><div class="nir-save-pagination"></div>
 
     </div>
 
@@ -365,6 +374,7 @@
 
     var mode = fromTitle ? "load" : "save";
     var exitAfterSave=false;
+    var slotPage=0;
 
     var active = true;
 
@@ -510,8 +520,7 @@
         var weekday =
             weekdays[(time.day - 1) % 7] || "";
 
-        return 
-            String(time.hour).padStart(2,"0") +
+        return String(time.hour).padStart(2,"0") +
             ":" +
             String(time.minute).padStart(2,"0");
 
@@ -552,6 +561,7 @@
         if (!active || fromTitle) return;
 
         if (manager.save(slot)) {
+            NIRAudio.select();
 
             if(exitAfterSave){jump("title.ks");return;}
             renderSlots();
@@ -573,6 +583,7 @@
         if (!active) return;
 
         if (manager.load(slot)) {
+            NIRAudio.start();NIRAudio.stopTitle();
 
             jump(kag.nirLoadedPage || "home.ks");
 
@@ -624,7 +635,15 @@
 
         }
 
-        slots.forEach(function(slot) {
+        var pages=Math.ceil(slots.length/3);
+        var nav=page.find(".nir-save-pagination").empty();
+        function navButton(label,target,disabled,selected){
+            $("<button type='button'>").text(label).prop("disabled",disabled).toggleClass("active",selected).on("click",function(e){e.stopPropagation();if(target===slotPage)return;NIRAudio.select();slotPage=target;renderSlots();}).appendTo(nav);
+        }
+        navButton("‹",slotPage-1,slotPage===0,false);
+        for(var n=0;n<pages;n++)navButton(n+1,n,false,n===slotPage);
+        navButton("›",slotPage+1,slotPage===pages-1,false);
+        slots.slice(slotPage*3,slotPage*3+3).forEach(function(slot) {
 
             var data = manager.getSlot(slot);
 
@@ -900,7 +919,7 @@
 
         e.stopPropagation();
 
-        showMode($(this).attr("data-mode"));
+        NIRAudio.select();showMode($(this).attr("data-mode"));
 
     });
 
@@ -950,7 +969,7 @@
         page.find(".nir-save-exit-actions").css("display","flex");
         page.find(".nir-save-scroll").css("bottom","190px");
         page.find(".nir-save-confirm-exit-save").on("click",function(e){e.stopPropagation();closeConfirm();exitAfterSave=true;showMode("save");showNotice("保存先を選ぶとタイトルへ戻ります");});
-        page.find(".nir-save-exit-title").on("click",function(){ask("タイトルへ戻る","セーブしてからタイトルへ戻りますか？","保存せず戻る",function(){jump("title.ks");});page.find(".nir-save-confirm-exit-save").show();});
+        page.find(".nir-save-exit-title").on("click",function(){NIRAudio.select();if(manager.isSaved()){jump("title.ks");return;}ask("タイトルへ戻る","セーブしてからタイトルへ戻りますか？","保存せず戻る",function(){jump("title.ks");});page.find(".nir-save-confirm-exit-save").show();});
         page.find(".nir-save-tab").on("click",function(){exitAfterSave=false;});
     }
     // 初期表示
