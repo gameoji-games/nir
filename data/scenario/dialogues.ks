@@ -100,7 +100,7 @@ TYRANO.kag.stat.f.dialogues = {
           "next": "felt_meet"
         },
         {
-          "text": "また電話しましょう。",
+          "text": "またゆっくりお話ししたいです。",
           "replies": [
             "ええ、ぜひ。"
           ],
@@ -175,7 +175,7 @@ TYRANO.kag.stat.f.dialogues = {
         {
           "text": "{pronoun}は家で音楽を聴くことが多いです。",
           "replies": [
-            "音楽は私もよく聴きます。"
+            "音楽がお好きなんですね。"
           ],
           "next": "felt_music"
         },
@@ -427,9 +427,9 @@ TYRANO.kag.stat.f.dialogues = {
           "next": "intro"
         },
         {
-          "text": "ぜひお話ししましょう。",
+          "text": "投稿を見てくださったんですね。",
           "replies": [
-            "嬉しいです。フェルトと申します。"
+            "ええ、気になりまして。フェルトと申します。"
           ],
           "next": "intro"
         }
@@ -455,7 +455,7 @@ TYRANO.kag.stat.f.dialogues = {
         {
           "text": "ご家族でよく出かけるんですか？",
           "replies": [
-            "ええ、近所の公園などによく行きます。"
+            "ええ。妹とは近所の公園によく行きます。両親と一緒に出かけることもありますよ。"
           ],
           "next": "felt_music"
         }
@@ -608,6 +608,110 @@ TYRANO.kag.stat.f.dialogues = {
           ],
           "next": null,
           "event": "meeting_accepted"
+        }
+      ]
+    },
+    "incoming_oldmusic": {
+      "messages": [],
+      "choices": [
+        {
+          "text": "フェルトさんも昔の歌がお好きなんですか？",
+          "replies": [
+            "ええ。昔の歌を聴くと落ち着くんです。フェルトと申します。"
+          ],
+          "next": "intro"
+        },
+        {
+          "text": "どんな曲をよく聴くんですか？",
+          "replies": [
+            "昭和の歌謡曲をよく聴きます。申し遅れました、フェルトです。"
+          ],
+          "next": "intro"
+        },
+        {
+          "text": "はじめまして。メッセージありがとうございます。",
+          "replies": [
+            "こちらこそ。フェルトと申します。"
+          ],
+          "next": "intro"
+        }
+      ]
+    },
+    "incoming_karaoke": {
+      "messages": [],
+      "choices": [
+        {
+          "text": "フェルトさんもカラオケに行くんですか？",
+          "replies": [
+            "最近はあまり行っていませんが、歌うのは好きですよ。フェルトと申します。"
+          ],
+          "next": "intro"
+        },
+        {
+          "text": "どんな歌がお好きですか？",
+          "replies": [
+            "昔の歌謡曲が好きです。申し遅れました、フェルトです。"
+          ],
+          "next": "intro"
+        },
+        {
+          "text": "はじめまして。メッセージありがとうございます。",
+          "replies": [
+            "こちらこそ。フェルトと申します。"
+          ],
+          "next": "intro"
+        }
+      ]
+    },
+    "incoming_park": {
+      "messages": [],
+      "choices": [
+        {
+          "text": "公園の散歩は気持ちがいいですよね。",
+          "replies": [
+            "ええ。妹も外で過ごすのが好きなんです。フェルトと申します。"
+          ],
+          "next": "intro"
+        },
+        {
+          "text": "おすすめの公園はありますか？",
+          "replies": [
+            "近所の公園は静かで落ち着きますよ。申し遅れました、フェルトです。"
+          ],
+          "next": "intro"
+        },
+        {
+          "text": "はじめまして。メッセージありがとうございます。",
+          "replies": [
+            "こちらこそ。フェルトと申します。"
+          ],
+          "next": "intro"
+        }
+      ]
+    },
+    "incoming_cooking": {
+      "messages": [],
+      "choices": [
+        {
+          "text": "フェルトさんも自炊するんですね。",
+          "replies": [
+            "ええ。なるべく家で食べるようにしているんです。フェルトと申します。"
+          ],
+          "next": "intro"
+        },
+        {
+          "text": "献立を考えるのは大変ですよね。",
+          "replies": [
+            "ええ。家族の好みもありますからね。申し遅れました、フェルトです。"
+          ],
+          "next": "intro"
+        },
+        {
+          "text": "はじめまして。メッセージありがとうございます。",
+          "replies": [
+            "こちらこそ。フェルトと申します。"
+          ],
+          "next": "intro"
         }
       ]
     }
@@ -853,9 +957,23 @@ TYRANO.kag.stat.f.dialogues = {
       "messages": [],
       "choices": [
         {
-          "text": "はじめまして",
+          "text": "はじめまして。よろしくお願いします。",
           "replies": [
-            "よろしく。気軽に話そう。"
+            "ああ、よろしく。"
+          ],
+          "next": "intro"
+        },
+        {
+          "text": "少しお話ししませんか？",
+          "replies": [
+            "いいぞ。今なら時間がある。"
+          ],
+          "next": "intro"
+        },
+        {
+          "text": "プロフィールを見て、少しお話ししてみたくなりました。",
+          "replies": [
+            "そうか。わざわざありがとう。"
           ],
           "next": "intro"
         }
@@ -865,9 +983,23 @@ TYRANO.kag.stat.f.dialogues = {
       "messages": [],
       "choices": [
         {
-          "text": "よろしくお願いします",
+          "text": "最近この町に引っ越してきました。",
           "replies": [
-            "こちらこそ。気軽に話してくれ。"
+            "そうか。もう町には慣れたか？"
+          ],
+          "next": "arrival"
+        },
+        {
+          "text": "この町に長く住んでいるんですか？",
+          "replies": [
+            "ああ。昔からこの町に住んでいる。"
+          ],
+          "next": "daily1"
+        },
+        {
+          "text": "この町のことを教えてもらえますか？",
+          "replies": [
+            "俺に分かることならな。"
           ],
           "next": "daily1"
         }
@@ -877,9 +1009,17 @@ TYRANO.kag.stat.f.dialogues = {
       "messages": [],
       "choices": [
         {
-          "text": "通話しませんか？",
+          "text": "今、少し通話してもいいですか？",
           "replies": [
-            "ああ、構わない。"
+            "ああ、今なら大丈夫だ。"
+          ],
+          "next": null,
+          "event": "call_postponed"
+        },
+        {
+          "text": "電話でもお話ししてみたいです。",
+          "replies": [
+            "いいぞ。今なら時間がある。"
           ],
           "next": null,
           "event": "call_postponed"
@@ -888,13 +1028,22 @@ TYRANO.kag.stat.f.dialogues = {
     },
     "after_call": {
       "messages": [
-        "今度、ファミレスで会わないか？"
+        "明日の昼、時間があったら会わないか。",
+        "海沿いにカフェがある。13時ごろでどうだ？"
       ],
       "choices": [
         {
-          "text": "会う約束をする",
+          "text": "ぜひ。明日の13時ですね。",
           "replies": [
-            "楽しみにしている。"
+            "ああ。店の場所を送っておく。"
+          ],
+          "next": null,
+          "event": "meeting_accepted"
+        },
+        {
+          "text": "明日なら大丈夫です。楽しみにしています。",
+          "replies": [
+            "じゃあ、明日の13時に。場所は送っておく。"
           ],
           "next": null,
           "event": "meeting_accepted"
@@ -903,11 +1052,12 @@ TYRANO.kag.stat.f.dialogues = {
     },
     "kozin_start": {
       "messages": [
-        "公園に行かないか？"
+        "この前はありがとう。途中で帰ることになって悪かったな。",
+        "また時間が合ったら会おう。"
       ],
       "choices": [
         {
-          "text": "行く約束をする",
+          "text": "数日後へ進む",
           "replies": [],
           "next": null,
           "event": "route_ready_route_01"
@@ -950,9 +1100,23 @@ TYRANO.kag.stat.f.dialogues = {
       "messages": [],
       "choices": [
         {
-          "text": "この街に来たばかりです",
+          "text": "休みの日は何をしているんですか？",
           "replies": [
-            "そうか。分からないことがあったら聞いてくれ。"
+            "時間があれば散歩に出たりするな。"
+          ],
+          "next": "daily2"
+        },
+        {
+          "text": "この町は昔からこんなに静かなんですか？",
+          "replies": [
+            "ああ。昔からのんびりした町だな。"
+          ],
+          "next": "daily2"
+        },
+        {
+          "text": "この町でおすすめの場所はありますか？",
+          "replies": [
+            "海沿いか、丘の上だな。景色がいいぞ。"
           ],
           "next": "daily2"
         }
@@ -962,21 +1126,33 @@ TYRANO.kag.stat.f.dialogues = {
       "messages": [],
       "choices": [
         {
-          "text": "休日は何をしていますか？",
+          "text": "今度、町を少し歩いてみようと思います。",
           "replies": [
-            "料理をしたり、散歩に出たりするな。"
+            "ああ。のんびり回ってみるといい。"
+          ],
+          "next": "invite"
+        },
+        {
+          "text": "静かな町で過ごしやすそうですね。",
+          "replies": [
+            "俺もこのくらいの町が落ち着く。"
+          ],
+          "next": "invite"
+        },
+        {
+          "text": "色々教えてくださってありがとうございます。",
+          "replies": [
+            "ああ、気にするな。"
           ],
           "next": "invite"
         }
       ]
     },
     "route_01": {
-      "messages": [
-        "公園に行かないか？"
-      ],
+      "messages": [],
       "choices": [
         {
-          "text": "行く約束をする",
+          "text": "外出する",
           "replies": [],
           "next": null,
           "event": "route_ready_route_01"
@@ -987,9 +1163,19 @@ TYRANO.kag.stat.f.dialogues = {
       "messages": [],
       "choices": [
         {
-          "text": "ゲームセンターに行こう",
+          "text": "この前のゲームセンター、行きませんか？",
           "replies": [
-            "ああ、いいな。"
+            "ああ、いいな。今日なら昼過ぎに時間がある。",
+            "13時に店の前で会おう。"
+          ],
+          "next": null,
+          "event": "route_ready_route_02"
+        },
+        {
+          "text": "今度、一緒に遊びに行きませんか？",
+          "replies": [
+            "ああ。前に話したゲームセンターはどうだ？",
+            "今日の13時なら空いてる。商店街の近くの店で会おう。"
           ],
           "next": null,
           "event": "route_ready_route_02"
@@ -998,12 +1184,23 @@ TYRANO.kag.stat.f.dialogues = {
     },
     "route_03": {
       "messages": [
-        "海でも見に行こうか。"
+        "今日の夕方、少し時間が取れそうだ。",
+        "海でも見に行かないか？"
       ],
       "choices": [
         {
-          "text": "行く約束をする",
-          "replies": [],
+          "text": "ぜひ。夕方なら空いています。",
+          "replies": [
+            "ああ。じゃあ、17時に堤防のところで会おう。"
+          ],
+          "next": null,
+          "event": "route_ready_route_03"
+        },
+        {
+          "text": "いいですね。どこで待ち合わせますか？",
+          "replies": [
+            "夕日がよく見える堤防がある。17時にそこで会おう。"
+          ],
           "next": null,
           "event": "route_ready_route_03"
         }
@@ -1011,25 +1208,46 @@ TYRANO.kag.stat.f.dialogues = {
     },
     "route_04": {
       "messages": [
-        "新メニューができたんだ。"
+        "今日、昼飯でもどうだ？",
+        "お前に食べてもらいたいものがあるんだ。"
       ],
       "choices": [
         {
-          "text": "行く約束をする",
-          "replies": [],
+          "text": "ぜひ。ユウスケさんのおすすめのお店ですか？",
+          "replies": [
+            "ああ。俺がやってるイタリアンの店だ。",
+            "12時ごろ来てくれ。場所は送っておく。"
+          ],
+          "next": null,
+          "event": "route_ready_route_04"
+        },
+        {
+          "text": "気になります。何か特別な料理ですか？",
+          "replies": [
+            "新しいパスタだ。俺がやってるイタリアンの店で出しているんだ。",
+            "12時ごろ来てくれ。場所は送っておく。"
+          ],
           "next": null,
           "event": "route_ready_route_04"
         }
       ]
     },
     "route_05": {
-      "messages": [
-        "お気に入りの場所に案内しよう。"
-      ],
+      "messages": [],
       "choices": [
         {
-          "text": "行く約束をする",
-          "replies": [],
+          "text": "町を見渡せる場所はありますか？",
+          "replies": [
+            "丘の上なら町を見渡せるぞ。今日の17時なら案内できる。"
+          ],
+          "next": null,
+          "event": "route_ready_route_05"
+        },
+        {
+          "text": "夕方、一緒に散歩しませんか？",
+          "replies": [
+            "ああ。今日の17時なら空いてる。丘の上まで行くか。"
+          ],
           "next": null,
           "event": "route_ready_route_05"
         }
@@ -1037,12 +1255,23 @@ TYRANO.kag.stat.f.dialogues = {
     },
     "route_06": {
       "messages": [
-        "また食事に行こう。"
+        "その後、体は大丈夫か？",
+        "俺はもう大丈夫だ。"
       ],
       "choices": [
         {
-          "text": "行く約束をする",
-          "replies": [],
+          "text": "はい。直接会ってお礼を言いたいです。",
+          "replies": [
+            "分かった。今日の13時ごろ、うちに来るか。場所を送っておく。"
+          ],
+          "next": null,
+          "event": "route_ready_route_06"
+        },
+        {
+          "text": "はい。でも茂のことが気になっています。",
+          "replies": [
+            "気にするな。今日の13時ごろ、うちで話そう。場所を送っておく。"
+          ],
           "next": null,
           "event": "route_ready_route_06"
         }
@@ -1050,12 +1279,22 @@ TYRANO.kag.stat.f.dialogues = {
     },
     "route_07": {
       "messages": [
-        "少し話したいことがあるんだ。"
+        "今日の夕方、少し付き合ってくれないか。"
       ],
       "choices": [
         {
-          "text": "会う約束をする",
-          "replies": [],
+          "text": "もちろんです。",
+          "replies": [
+            "ありがとう。16時に、昔よく行った駄菓子屋の前で会おう。場所は送っておく。"
+          ],
+          "next": null,
+          "event": "route_ready_route_07"
+        },
+        {
+          "text": "どこに行くんですか？",
+          "replies": [
+            "昔よく行った駄菓子屋に寄りたくてな。16時にその店の前で会おう。場所は送っておく。"
+          ],
           "next": null,
           "event": "route_ready_route_07"
         }
@@ -1065,11 +1304,78 @@ TYRANO.kag.stat.f.dialogues = {
       "messages": [],
       "choices": [
         {
-          "text": "はじめまして",
+          "text": "メッセージありがとうございます。",
           "replies": [
-            "よろしく。気軽に話そう。"
+            "ああ。よろしくな。"
           ],
           "next": "intro"
+        },
+        {
+          "text": "はじめまして。よろしくお願いします。",
+          "replies": [
+            "ああ、よろしく。"
+          ],
+          "next": "intro"
+        }
+      ]
+    },
+    "arrival": {
+      "messages": [],
+      "choices": [
+        {
+          "text": "まだ慣れていません。",
+          "replies": [
+            "そのうち慣れるさ。"
+          ],
+          "next": "daily1"
+        },
+        {
+          "text": "少しずつ慣れてきました。",
+          "replies": [
+            "それならよかった。"
+          ],
+          "next": "daily1"
+        }
+      ]
+    },
+    "rescue_call": {
+      "time": {
+        "relativeNext": true,
+        "hour": 20,
+        "minute": 30
+      },
+      "messages": [
+        "昨日はよく眠れたか？ 体は大丈夫か？"
+      ],
+      "choices": [
+        {
+          "text": "はい。少し電話してもいいですか？",
+          "replies": [
+            "ああ、構わないぞ。"
+          ],
+          "next": null,
+          "event": "kozin_call_ready"
+        }
+      ]
+    },
+    "route_06_after_call": {
+      "time": {
+        "relativeNext": true,
+        "hour": 11,
+        "minute": 6
+      },
+      "messages": [
+        "昨日の話だが、今日13時ごろうちに来てくれ。",
+        "場所は送っておく。"
+      ],
+      "choices": [
+        {
+          "text": "ありがとうございます。13時に伺いますね。",
+          "replies": [
+            "ああ。気をつけて来いよ。"
+          ],
+          "next": null,
+          "event": "route_ready_route_06"
         }
       ]
     }

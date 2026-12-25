@@ -138,6 +138,8 @@
 
         <div class="nir-logo">NIR</div>
 
+        <button type="button" class="nir-header-button nir-home-save" aria-label="セーブ・ロード" style="background:#2C3B50;color:#78A9FF;border:0;width:192px;font-size:22px;font-weight:bold;">セーブ・ロード</button>
+
         <div class="nir-header-button nir-compose-open" role="button" aria-label="投稿を作成" style="background:#2C3B50;">
 
             <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#78A9FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -184,6 +186,7 @@
     var state = kag.stat.f;
 
     var page = $(".nir-home");
+    page.find(".nir-home-save").on("click",function(e){e.stopPropagation();NIRAudio.short("tap");kag.nirSaveOrigin="home";kag.ftag.startTag("jump",{storage:"save.ks"});});
 
     // 初期化
 
@@ -378,7 +381,7 @@
         list.children("[data-post-stamp]").sort(function(a,b){return Number($(b).attr("data-post-stamp"))-Number($(a).attr("data-post-stamp"));}).appendTo(list);
     }
     renderPlayerPosts();
-    var topics = [{"text": "昔の歌を聴くと、なんだか落ち着く。", "tag": "oldmusic", "openings": {"felt": ["投稿を拝見しました。", "昔の歌は良いですよね。"]}}, {"text": "この町には美味しいレストランがあるのかな。", "tag": "food", "openings": {"yusuke": ["投稿を見た。", "この辺りなら、おすすめの店がいくつかある。"]}}, {"text": "たまには公園を散歩するのもいいな。", "tag": "park", "openings": {"yusuke": ["公園の投稿を見た。", "散歩にはいい場所だよな。"], "detective": ["公園に興味があるのかね？", "私も巡回でよく立ち寄るぞ。"]}}, {"text": "この町には不思議な噂があるらしい。", "tag": "mystery", "openings": {"detective": ["興味深い投稿だな。", "君も町の謎に興味があるのかね？"], "zex": ["貴様もこの町の異変に気づいたか。", "我はゼクス。対龍禍の組織を率いている。"]}}, {"text": "夜空を眺めるのが好き。", "tag": "sky", "openings": {"zex": ["夜空を見上げるとは、なかなか感心だ。", "星々には深い意味があるのだぞ。"]}}, {"text": "最近、自炊することが増えた。", "tag": "cooking", "openings": {"shiori": ["投稿を拝見しました。", "お料理をされるんですね。私も好きなんです。"]}}, {"text": "たまにはカラオケに行きたいな。", "tag": "karaoke", "openings": {"moka": ["投稿見たよ〜！", "カラオケ好きなの？", "ウチもよく行くんだよね！"], "felt": ["カラオケの投稿を拝見しました。", "私も歌を聴くのは好きです。"]}}, {"text": "この町でおすすめの場所を知りたい。", "tag": "town", "openings": {"moka": ["投稿見たよ！", "この辺ならおすすめあるよ〜！"], "detective": ["この町のことなら私に聞きたまえ。", "日々巡回しているからね。"]}}];
+    var topics = [{"text": "昔の歌を聴くと、なんだか落ち着く。", "tag": "oldmusic", "openings": {"felt": ["投稿を拝見しました。", "昔の歌は良いですよね。"]}}, {"text": "この町には美味しいレストランがあるのかな。", "tag": "food", "openings": {"yusuke": ["投稿を見た。", "この辺りなら、おすすめの店がいくつかある。"]}}, {"text": "たまには公園を散歩するのもいいな。", "tag": "park", "openings": {"yusuke": ["公園の投稿を見た。", "散歩にはいい場所だよな。"], "detective": ["公園に興味があるのかね？", "私も巡回でよく立ち寄るぞ。"], "felt": ["投稿を拝見しました。", "私も時々、妹と近所の公園へ出かけるんですよ。"]}}, {"text": "この町には不思議な噂があるらしい。", "tag": "mystery", "openings": {"detective": ["興味深い投稿だな。", "君も町の謎に興味があるのかね？"], "zex": ["貴様もこの町の異変に気づいたか。", "我はゼクス。対龍禍の組織を率いている。"]}}, {"text": "夜空を眺めるのが好き。", "tag": "sky", "openings": {"zex": ["夜空を見上げるとは、なかなか感心だ。", "星々には深い意味があるのだぞ。"]}}, {"text": "最近、自炊することが増えた。", "tag": "cooking", "openings": {"shiori": ["投稿を拝見しました。", "お料理をされるんですね。私も好きなんです。"], "felt": ["投稿を拝見しました。", "私も自炊しています。家族の献立を考えるのは、なかなか難しいものですね。"]}}, {"text": "たまにはカラオケに行きたいな。", "tag": "karaoke", "openings": {"moka": ["投稿見たよ〜！", "カラオケ好きなの？", "ウチもよく行くんだよね！"], "felt": ["カラオケの投稿を拝見しました。", "私も歌を聴くのは好きです。"]}}, {"text": "この町でおすすめの場所を知りたい。", "tag": "town", "openings": {"moka": ["投稿見たよ！", "この辺ならおすすめあるよ〜！"], "detective": ["この町のことなら私に聞きたまえ。", "日々巡回しているからね。"]}}];
     page.find(".nir-compose-open").on("click",function(e) {
         e.stopPropagation();
         if (page.find(".nir-compose-overlay").length) return;
@@ -389,6 +392,7 @@
         function body() { return topics[selected].text; }
         function refresh() { preview.text(body()); }
         panel.append($("<div>").css({fontSize:"32px",fontWeight:"bold",marginBottom:"20px"}).text("投稿を作成"));
+        panel.append($("<div>").css({fontSize:"22px",color:"#A8B9CE",lineHeight:1.5,marginBottom:"16px"}).text("投稿をきっかけに、趣味の合う人からメッセージが届くことがあります。"));
         var row=$("<div>").css({display:"flex",flexDirection:"column",gap:"8px"});
         topics.forEach(function(option,j){
             var b=$("<button type='button'>").css({textAlign:"left",fontSize:"23px",padding:"12px",border:0,borderRadius:"12px",color:"#EEEEEE",background:j===0?"#35679C":"#34445A"}).text(option.text);
@@ -411,7 +415,9 @@
             var openings=topics[selected].openings;
             Object.keys(openings).forEach(function(id,index){
                 if(!state.characters.some(function(u){return u.id===id;}) || state.conversations[id])return;
-                state.conversations[id]={history:[],node:"incoming",introduced:true,finished:false,pending:openings[id].slice(),event:null,unread:0,receiveAfter:Date.now()+6000+index*6500};
+                var tag=topics[selected].tag;
+                var node=id==="felt" && ["oldmusic","karaoke","park","cooking"].indexOf(tag)>=0 ? "incoming_"+tag : "incoming";
+                state.conversations[id]={history:[],node:node,introduced:true,finished:false,pending:openings[id].slice(),event:null,unread:0,receiveAfter:Date.now()+6000+index*6500};
             });
             kag.nirDM.kick();
             runAutosave("post");

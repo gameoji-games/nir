@@ -11,6 +11,7 @@
 [call storage="characters.ks"]
 [call storage="time.ks"]
 [call storage="realworld_dialogues.ks"]
+[call storage="yusuke_fight.ks"]
 
 [html left="0" top="0"]
 
@@ -37,6 +38,8 @@
     background-size:cover;
     background-repeat:no-repeat;
 }
+
+.nir-real-page.nir-yusuke-blackout .nir-real-background {background:#000 !important;}
 
 .nir-real-character {
     position:absolute;
@@ -605,7 +608,9 @@
     var requested = {background:undefined, character:undefined};
 
     function visualURL(folder,filename) {
-        return "./data/nir_light/" + folder + "/" + filename.replace(/\.[^.]+$/,"") + ".webp?v=13";
+        var revised = user.id === "yusuke" && /^(yusuke_reveal|yusuke_ink_pasta|yusuke_restaurant_smile|beach_seawall_evening|convenience_store_exterior_night)\.png$/.test(filename);
+        var rev41 = user.id === "yusuke" && /^(yusuke_cafe|yusuke_rescue_stand|yusuke_good_scarf)\.png$/.test(filename);
+        return "./data/nir_light/" + folder + "/" + filename.replace(/\.[^.]+$/,"") + ".webp?v=" + (user.id === "yusuke" && filename === "yusuke_good_scarf.png" ? "43" : rev41 ? "41" : revised ? "38" : "13");
     }
     function loadVisual(url) {
         if (imageCache[url]) return imageCache[url];
@@ -650,6 +655,13 @@
         function apply(ok) {
             if (!isActive() || visualVersion[kind] !== version) return;
             if (!ok) {
+                if (user.id === "yusuke" && url.indexOf("/nir_light/") >= 0) {
+                    url = "./data/" + (kind === "background" ? "bgimage" : "fgimage") + "/" + filename + "?v=" + (filename === "yusuke_good_scarf.png" ? "43" : /^(yusuke_cafe|yusuke_rescue_stand)\.png$/.test(filename) ? "41" : "38");
+                    var backup = loadVisual(url);
+                    if (backup.ready) apply(true);
+                    else backup.promise.then(apply);
+                    return;
+                }
                 requested[kind] = undefined;
                 console.warn("NIR image load failed:",url);
                 return;
@@ -737,7 +749,7 @@
 
         if (/^route_\d+$/.test(sceneId)) {
             var nextId="route_"+("0"+(Number(sceneId.substring(6))+1)).slice(-2);
-            conversation.node=userScenes[nextId]?nextId:"kozin_after_meeting";
+            conversation.node=user.id==="yusuke" && sceneId==="route_05" ? "rescue_call" : userScenes[nextId]?nextId:"kozin_after_meeting";
             conversation.event=null;
             conversation.introduced=false;
             conversation.pending=[];
@@ -797,7 +809,7 @@
 
         // デート終了時刻
 
-        if(scenario.durationMinutes && !(user.id === "felt" && sceneId === "route_06")) gameTime.advance(user.id === "felt" ? Math.max(0,scenario.durationMinutes - ((gameTime.now().day-progress.startedTime.day)*1440+(gameTime.now().hour-progress.startedTime.hour)*60+gameTime.now().minute-progress.startedTime.minute)) : scenario.durationMinutes);
+        if(scenario.durationMinutes && !(user.id === "felt" && sceneId === "route_06")) gameTime.advance((user.id === "felt" || user.id === "yusuke") ? Math.max(0,scenario.durationMinutes - ((gameTime.now().day-progress.startedTime.day)*1440+(gameTime.now().hour-progress.startedTime.hour)*60+gameTime.now().minute-progress.startedTime.minute)) : scenario.durationMinutes);
         else applyTime(scenario.endTime);
 
         progress.endedTime = gameTime.now();
@@ -814,7 +826,11 @@
 
         var returnDateTime = /^route_\d+$/.test(sceneId) ? "帰宅" : "";
 
-        if (user.id === "felt" && sceneId === "route_06") returnDateTime = "5日後";
+        if (user.id === "felt" && sceneId === "route_06") {
+            var confessionDay = (progress.startedTime || gameTime.now()).day + 5;
+            var remainingDays = Math.max(0, confessionDay-gameTime.now().day);
+            returnDateTime = remainingDays ? remainingDays+"日後" : "その後";
+        }
         if (scenario.returnTime) {
 
             returnDateTime =
@@ -839,7 +855,7 @@
                 conversation.node="route_07"; conversation.event=null; conversation.pending=[];
                 conversation.meetingDay=null; conversation.finished=false; conversation.introduced=false;
                 conversation.routeDayApplied="route_07";
-                gameTime.moveTo(gameTime.now().day+5,15,0);
+                gameTime.moveTo(Math.max(gameTime.now().day,(progress.startedTime || gameTime.now()).day+5),15,0);
                 state.realworld_id="route_07"; state.selected_user=user.id;
                 active=false; stopAudio();
                 kag.ftag.startTag("jump",{storage:"realworld.ks"});
@@ -958,6 +974,7 @@
 
         // 変更された画像のみ更新
 
+        page.toggleClass("nir-yusuke-blackout",user.id==="yusuke" && !!node.blackout);
         renderVisuals();
         if(user.id==='felt') {
             var music=null,ambient=[],loc=progress.location||'',hour=gameTime.now().hour,minute=gameTime.now().minute||0;
@@ -997,6 +1014,28 @@
             previousLocation=loc;previousNode=nodeId;
         }
 
+        if(user.id==='yusuke') {
+            var yloc=progress.location||'', ymusic=null, yambient=[];
+            var yh=gameTime.now().hour;
+            if(yloc==='カフェ')ymusic='yusuke_cafe';
+            if(yloc==='ゲームセンター')ymusic='arcade_lobby';
+            if(yloc==='イタリアンレストラン')yambient=['sea','gulls'];
+            if(yloc==='コンビニ'){if(/^convenience_store(?:_evening|_night)?\.png$/.test(progress.background||''))ymusic='convenience_store';else yambient=['night'];}
+            if(yloc==='海岸')yambient=['sea','gulls'];
+            if(yloc==='丘')yambient=['trees','higurashi'];
+            if(yloc==='公園')yambient=yh>=19||yh<6?['night','trees']:['trees','higurashi'];
+            if(yloc==='自宅'||yloc==='ユウスケの自宅')yambient=yh>=19||yh<6?['night_indoor']:['trees_indoor'];
+            if(yloc==='駄菓子屋')yambient=['residential_indoor'];
+            if(sceneId==='route_04'&&yloc==='イタリアンレストラン'&&nodeId!=='n0'&&nodeId!=='n19')ymusic='yusuke_restaurant';
+            if(yloc==='回想')ymusic='yusuke_theme';
+            if(sceneId==='route_05'&&/^n([5-9]|1[0-2])$/.test(nodeId))ymusic='yusuke_rescue';
+            if(sceneId==='route_07'&&/^(?:n1[0-5]|(?:good|normal)_.*)$/.test(nodeId))ymusic='yusuke_theme';
+            if(previousLocation!==yloc&&previousLocation!==undefined)NIRAudio.stopWorld();
+            NIRAudio.scene(page[0],ymusic,yambient);
+            if(node.sound&&previousNode!==nodeId)NIRAudio.world(node.sound);
+            previousLocation=yloc;previousNode=nodeId;
+        }
+
         // 内部識別子を表示名へ変換
 
         var speaker = resolveSpeaker(
@@ -1010,7 +1049,7 @@
         // プレイヤー名を変換して表示
 
         ui.text.text(
-            resolveText(node.text)
+            resolveText(user.id==="yusuke"&&nodeId==="result"&&sceneId==="route_02"?({win:"……やるな。負けたよ。",lose:"今回は俺の勝ちだな。",draw:"引き分けか。いい勝負だったな。"}[progress.fightResult]||"いい勝負だったな。"):node.text)
         );
 
         ui.choices.empty();
@@ -1026,6 +1065,25 @@
         if (node.mannersDiagram) {
             var diagram = mannersDiagram(node.mannersDiagram);
             if (diagram) ui.choices.append(diagram);
+        }
+
+        if(user.id==="yusuke"&&node.minigame==="fight"){
+            if(progress.fightResult){showNode(node.next);return;}
+            locked=true;
+            kag.nirYusukeFight(page[0],function(result){
+                if(!isActive())return;
+                progress.fightResult=result;
+                showNode(node.next);
+            },function(){
+                if(!isActive()||progress.completed)return;
+                // Ready screen: retain current fight node, no match result yet.
+                active=false;
+                stopAudio();
+                NIRAudio.scene(null,null,null);
+                kag.nirSaveOrigin="realworld";
+                kag.ftag.startTag("jump",{storage:"save.ks"});
+            });
+            return;
         }
 
         // 選択肢
@@ -1059,7 +1117,7 @@
                         (choice.affection || 0);
 
                     var destination=scenario.nodes[choice.next];
-                    if(destination && destination.endingEvent && !(user.id === "felt" && destination.endingEvent === "bad")){progress.node=choice.next;finishScene();return;}
+                    if(destination && destination.endingEvent && user.id !== "yusuke" && !(user.id === "felt" && (destination.endingEvent === "bad" || sceneId === "route_07"))){progress.node=choice.next;finishScene();return;}
                     showNode(choice.next);
 
                 });
@@ -1081,8 +1139,8 @@
         ui.next
             .text(
                 node.end
-                    ? (user.id === "felt" && sceneId === "route_06" ? "5日後へ" : (state.kozin_user ? "帰宅する" : "帰宅する"))
-                    : "次へ ▾"
+                    ? (user.id === "yusuke" && node.endingEvent ? "エンディングへ" : user.id === "felt" && sceneId === "route_06" ? "3日後へ" : (user.id === "felt" && sceneId === "route_07" && node.endingEvent ? "エンディングへ" : "帰宅する"))
+                    : (user.id === "felt" && sceneId === "route_06" && nodeId === "n4_extra2" ? "2日後へ" : "次へ ▾")
             )
             .show()
             .off("click")

@@ -422,7 +422,8 @@
         page.find(".nir-ending-background").css(
             "background-image",
             "url('./data/nir_light/bgimage/" +
-            ending.background.replace(/\.[^.]+$/, "") + ".webp?v=13')"
+            ending.background.replace(/\.[^.]+$/, "") + ".webp?v=" +
+            (user.id === "yusuke" && ending.background === "yusuke_good_scarf.png" ? "43" : "13") + "')"
         );
 
     }

@@ -891,7 +891,7 @@
                     }
                 ),
 
-                resumePage:slot!=="auto" && kag.nirSaveOrigin==="realworld" && state.current_page==="realworld" ? "realworld.ks" : "home.ks",
+                resumePage:slot!=="auto" && kag.nirSaveOrigin==="realworld" && state.current_page==="realworld" ? "realworld.ks" : slot!=="auto" && kag.nirSaveOrigin==="talk" && state.selected_user && (state.conversations||{})[state.selected_user] ? "talk.ks" : "home.ks",
 
                 state:createSnapshot()
 
@@ -1030,7 +1030,7 @@
             kag.stat.f.ending_history = history;
 
             var progress=(restored.realworld_progress||{})[restored.selected_user+"_"+restored.realworld_id];
-            kag.nirLoadedPage=data.resumePage==="realworld.ks" && progress && progress.started && !progress.completed ? "realworld.ks":"home.ks";
+            kag.nirLoadedPage=data.resumePage==="realworld.ks" && progress && progress.started && !progress.completed ? "realworld.ks" : data.resumePage==="talk.ks" && restored.selected_user && (restored.conversations||{})[restored.selected_user] && !restored.kozin_user ? "talk.ks" : "home.ks";
             kag.stat.f.current_page = kag.nirLoadedPage==="realworld.ks"?"realworld":"home";
 
             kag.stat.f.game_started = true;

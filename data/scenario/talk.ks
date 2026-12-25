@@ -451,7 +451,8 @@
         var progress=(state.realworld_progress||{})[user.id+"_"+id];
         if(!progress || !progress.started){
             var now=gameTime.now();
-            gameTime.moveTo(now.day+scene.gapDays,scene.chatHour || 9,0);
+            var chatMinute = user.id === "yusuke" && Number.isInteger(scene.chatMinute) && scene.chatMinute >= 0 && scene.chatMinute < 60 ? scene.chatMinute : 0;
+            gameTime.moveTo(now.day+scene.gapDays,scene.chatHour || 9,chatMinute);
         }
         conversation.routeDayApplied=id;
     }
@@ -460,7 +461,7 @@
     function auto(){if(TYRANO.kag.nirSave)TYRANO.kag.nirSave.autosave("dm");}
     function otherReservation(){return state.characters.find(function(c){var v=state.conversations[c.id],p=(state.realworld_progress||{})[c.id+"_first_meeting"];return c.id!==user.id && v && v.meetingDay && !(p&&p.completed) && v.event!=="meeting_declined" && v.event!=="meeting_postponed";});}
     if(conversation.event==="call_completed" && !kozin){conversation.node="after_call";conversation.finished=false;conversation.introduced=false;conversation.event=null;}
-    if(kozin && conversation.event==="kozin_call_completed"){conversation.node="kozin_after_call";conversation.finished=false;conversation.introduced=false;conversation.event=null;}
+    if(kozin && conversation.event==="kozin_call_completed"){conversation.node=user.id==="yusuke"?"route_06_after_call":"kozin_after_call";conversation.finished=false;conversation.introduced=false;conversation.event=null;}
     if(kozin && conversation.event==="kozin_meeting_completed"){conversation.node="kozin_after_meeting";conversation.finished=false;conversation.introduced=false;conversation.event=null;}
 
     var dm = TYRANO.kag.nirDM;
@@ -569,6 +570,10 @@
         var menu=$("<button type='button'>").addClass("nir-kozin-menu").attr("aria-label","メニュー").text("☰");
         page.find(".nir-talk-header").append(menu);
         menu.on("click",function(e){e.stopImmediatePropagation();if(!isActive()||transitioning)return;askSchedule("KOZIN メニュー",[{label:"音声設定",run:function(){NIRAudio.open();}},{label:"セーブ・ロード",run:function(){leavePage();TYRANO.kag.nirSaveOrigin="kozin";TYRANO.kag.ftag.startTag("jump",{storage:"save.ks"});}},{label:"エンディング記録",run:function(){leavePage();TYRANO.kag.nirGalleryOrigin="kozin";TYRANO.kag.ftag.startTag("jump",{storage:"ending_gallery.ks"});}},{label:"タイトルに戻る",run:function(){askSchedule("タイトルに戻りますか？",[{label:"戻る",run:function(){leavePage();TYRANO.kag.ftag.startTag("jump",{storage:"title.ks"});}},{label:"キャンセル",run:function(){}}]);}},{label:"閉じる",run:function(){}}]);});
+    }else{
+        var saveMenu=$("<button type='button'>").addClass("nir-kozin-menu").attr("aria-label","セーブ・ロード").css("font-size","38px").text("☰");
+        page.find(".nir-talk-header").append(saveMenu);
+        saveMenu.on("click",function(e){e.stopPropagation();if(!isActive()||transitioning)return;if(busy){showNotice("返信を待っています");return;}NIRAudio.short("tap");leavePage();TYRANO.kag.nirSaveOrigin="talk";TYRANO.kag.ftag.startTag("jump",{storage:"save.ks"});});
     }
 
     setAvatar(page.find(".nir-talk-avatar"));
@@ -983,7 +988,7 @@
             !busy &&
             !transitioning;
 
-        page.find(".nir-call-hint").toggle(enabled && user.id === "felt" && !kozin);
+        page.find(".nir-call-hint").toggle(enabled && ((user.id === "felt" && !kozin) || (user.id === "yusuke" && kozin)));
         page.find(".nir-talk-call").attr("title",enabled ? "通話できます。通話マークを押してください" : "通話").css(
             "color",
             enabled
@@ -1650,6 +1655,7 @@
 
             if (!checkOtherMeeting(targetTime(node)) || !applyNodeTime(node)) { setStatus("先に予定を確認してください"); return; }
 
+            if(kozin && user.id==="yusuke" && conversation.node==="route_06_after_call") conversation.routeDayApplied="route_06";
             conversation.introduced = true;
 
             conversation.pending =

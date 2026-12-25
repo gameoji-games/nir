@@ -886,7 +886,7 @@
 
             var endButton = $("<button>")
                 .addClass("nir-call-choice")
-                .text(user.id === "felt" ? "またお話ししましょう" : "またね");
+                .text(user.id === "yusuke" ? "通話を終了する" : user.id === "felt" ? (callId === "first_call" ? "通話を終了する" : "またお話ししましょう") : "またね");
 
             endButton.on("click",function(e) {
 
@@ -1003,7 +1003,7 @@
 
         var button = $("<button>")
             .addClass("nir-call-choice")
-            .text("うん、聞こえてるよ");
+            .text(user.id === "yusuke" ? "はい、聞こえています。" : "うん、聞こえてるよ");
 
         button.on("click",function(e) {
 

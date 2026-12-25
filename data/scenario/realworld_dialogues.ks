@@ -197,7 +197,7 @@ TYRANO.kag.stat.f.realworld_dialogues = {
         },
         "extra_choice_2_22": {
           "speaker": "フェルト",
-          "text": "ええ。どうぞお掛けください。",
+          "text": "ええ。海を眺めながら食事をすると落ち着くんです。どうぞお掛けください。",
           "next": "menu"
         },
         "extra_choice_2_23": {
@@ -630,7 +630,7 @@ TYRANO.kag.stat.f.realworld_dialogues = {
         },
         "extra_choice_2_17": {
           "speaker": "フェルト",
-          "text": "ええ。家ではよく一緒に聴いています。",
+          "text": "ええ。家でもよく一緒に歌うんですよ。",
           "next": "i"
         }
       },
@@ -665,7 +665,7 @@ TYRANO.kag.stat.f.realworld_dialogues = {
               "next": "reject"
             },
             {
-              "text": "皆さんにお会いできて嬉しいです。",
+              "text": "……こちらが、ご家族なんですか？",
               "next": "extra_choice_2_29"
             }
           ]
@@ -689,7 +689,7 @@ TYRANO.kag.stat.f.realworld_dialogues = {
         "manners_intro": {
           "location": "フェルトの自宅",
           "speaker": "",
-          "text": "フェルトはメルちゃんを座布団に座らせ、自分の膝にナプキンを広げた。",
+          "text": "フェルトは家族の前にも食器を並べ、食事の準備を整えた。",
           "next": "manners_intro2",
           "background": "felt_meal.png",
           "character": null,
@@ -872,8 +872,13 @@ TYRANO.kag.stat.f.realworld_dialogues = {
         },
         "extra_choice_2_29": {
           "speaker": "フェルト",
-          "text": "皆も喜んでいますよ。",
-          "next": "welcome2"
+          "text": "ええ。父と母、それから妹のメルちゃんです。少し驚かれましたか？",
+          "next": "family_reassure"
+        },
+        "family_reassure": {
+          "speaker": "",
+          "text": "思わず三体のクマを見つめた。フェルトは穏やかに微笑んでいた。",
+          "next": "welcome"
         }
       },
       "trigger": "other",
@@ -890,12 +895,12 @@ TYRANO.kag.stat.f.realworld_dialogues = {
           "background": "park.png",
           "character": null,
           "speaker": "",
-          "text": "公園を通りかかると、滑り台の上に見覚えのある眼鏡の男性がいた。",
+          "text": "公園を通りかかると、滑り台のそばに見覚えのある眼鏡の男性がいた。",
           "next": "a"
         },
         "a": {
           "speaker": "",
-          "text": "フェルトは小さな白いクマを胸に抱え、そのまま滑り降りた。",
+          "text": "フェルトは小さな白いクマを滑り台に乗せ、そっと滑らせていた。",
           "next": "b",
           "background": "felt_slide.png",
           "character": null
@@ -921,14 +926,14 @@ TYRANO.kag.stat.f.realworld_dialogues = {
               "next": "n1_choice1"
             },
             {
-              "text": "もう一度滑りますか？",
+              "text": "メルちゃん、もう一度滑りたい？",
               "next": "extra_choice_2_15"
             }
           ]
         },
         "c": {
           "speaker": "",
-          "text": "フェルトはメルちゃんの体についた砂を丁寧に払った。",
+          "text": "しばらくメルちゃんを滑り台で遊ばせた後、フェルトはその体についた砂を丁寧に払った。",
           "next": "d",
           "elapsedMinutes": 30
         },
@@ -988,12 +993,12 @@ TYRANO.kag.stat.f.realworld_dialogues = {
         },
         "n1_choice0": {
           "speaker": "フェルト",
-          "text": "ええ、どうやらもう一度滑りたいようです。",
+          "text": "ええ、随分と気に入ったようです。",
           "next": "c"
         },
         "n1_choice1": {
           "speaker": "フェルト",
-          "text": "そう見えますか？ 実は私も嫌いではありません。",
+          "text": "そう見えますか？ メルちゃんが喜んでくれるのが嬉しいんです。",
           "next": "c"
         },
         "n2_choice0": {
@@ -1008,7 +1013,7 @@ TYRANO.kag.stat.f.realworld_dialogues = {
         },
         "extra_choice_2_15": {
           "speaker": "フェルト",
-          "text": "メルちゃん、どうしますか？",
+          "text": "……ええ。どうやら、もう少し遊びたいようです。",
           "next": "c"
         },
         "extra_choice_2_16": {
@@ -1069,7 +1074,7 @@ TYRANO.kag.stat.f.realworld_dialogues = {
         },
         "d": {
           "speaker": "",
-          "text": "テーブルを囲む三体のクマ。メルちゃんの前には小さな皿が置かれている。",
+          "text": "メルちゃんの前に、小さなケーキが置かれた。",
           "next": "e",
           "background": "felt_mel_celebration.png",
           "character": null,
@@ -1143,7 +1148,7 @@ TYRANO.kag.stat.f.realworld_dialogues = {
         },
         "family_photo": {
           "speaker": "",
-          "text": "せっかくなので、家族全員が写る写真を撮った。",
+          "text": "せっかくなので、フェルトと家族の写真を撮ってあげた。",
           "background": "felt_family_photo_evening.png",
           "character": null,
           "end": true,
@@ -1337,7 +1342,7 @@ TYRANO.kag.stat.f.realworld_dialogues = {
           "background": "room_night.png",
           "character": null,
           "speaker": "",
-          "text": "消防職員によると、出火原因はまだ分からないという。今夜は自分の家で休んでもらうことにして、フェルトとメルちゃんを連れて帰った。",
+          "text": "消防職員によると、出火原因はまだ分からないという。今夜はこちらの家で休んでもらうことにして、フェルトとメルちゃんを連れて帰った。",
           "next": "n4_extra0",
           "elapsedMinutes": 300
         },
@@ -1470,7 +1475,7 @@ TYRANO.kag.stat.f.realworld_dialogues = {
         },
         "n3_extra6": {
           "speaker": "",
-          "text": "両親のぬいぐるみは助からなかった。フェルトはそれ以上、何も言わなかった。",
+          "text": "フェルトの父と母は、戻ってこなかった。彼はそれ以上、何も言わなかった。",
           "next": "n4",
           "elapsedMinutes": 150
         },
@@ -1488,8 +1493,8 @@ TYRANO.kag.stat.f.realworld_dialogues = {
         "n4_extra2": {
           "speaker": "",
           "text": "フェルトはメルちゃんを抱いたまま、長いこと黙っていた。しばらくの間、二人にここで暮らしてもらうことにした。",
-          "end": true,
-          "elapsedMinutes": 330
+          "elapsedMinutes": 330,
+          "next": "recovery_open"
         },
         "fire_stop": {
           "speaker": "",
@@ -1503,6 +1508,70 @@ TYRANO.kag.stat.f.realworld_dialogues = {
           "speaker": "フェルト",
           "text": "父さん！ 母さん！ まだ中にいるんです！",
           "next": "n3_extra5"
+        },
+        "recovery_open": {
+          "location": "主人公の自宅",
+          "background": "room.jpg",
+          "character": "felt_sad_mel.png",
+          "speaker": "",
+          "text": "火災から二日後。温かいお茶を淹れると、フェルトはメルちゃんを胸ポケットに入れたまま、静かに窓の外を眺めていた。",
+          "next": "recovery_talk",
+          "elapsedMinutes": 2700
+        },
+        "recovery_talk": {
+          "speaker": "フェルト",
+          "text": "……ふとした時に、帰れば父と母がいるような気がするんです。",
+          "choices": [
+            {
+              "text": "無理に元気にならなくてもいいですよ。",
+              "next": "recovery_kind"
+            },
+            {
+              "text": "メルちゃんもそばにいますよ。",
+              "next": "recovery_mel"
+            },
+            {
+              "text": "黙って隣に座る。",
+              "next": "recovery_silent"
+            }
+          ]
+        },
+        "recovery_kind": {
+          "speaker": "フェルト",
+          "text": "……ありがとうございます。今は、少しずつ受け入れていくしかないですね。",
+          "next": "recovery_shared"
+        },
+        "recovery_mel": {
+          "speaker": "フェルト",
+          "text": "ええ。私がしっかりしなければ、この子も心配するでしょうからね。",
+          "next": "recovery_shared"
+        },
+        "recovery_silent": {
+          "speaker": "",
+          "text": "しばらく何も言わず、フェルトの隣で一緒に窓の外を眺めた。",
+          "next": "recovery_silent_reply"
+        },
+        "recovery_silent_reply": {
+          "speaker": "フェルト",
+          "text": "……こうしてそばにいてくださるだけでも、心強いです。",
+          "next": "recovery_shared"
+        },
+        "recovery_shared": {
+          "speaker": "フェルト",
+          "text": "毎日お世話になってばかりですみません。明日は、私にも何かお手伝いさせてください。",
+          "character": "felt_normal_mel.png",
+          "next": "recovery_player"
+        },
+        "recovery_player": {
+          "speaker": "player",
+          "text": "無理のない範囲で、少しずつやっていきましょう。",
+          "next": "recovery_end"
+        },
+        "recovery_end": {
+          "speaker": "",
+          "text": "フェルトは小さく頷いた。二人でお茶を飲みながら、しばらく静かな時間を過ごした。",
+          "elapsedMinutes": 2730,
+          "end": true
         }
       },
       "trigger": "other",
@@ -1543,19 +1612,21 @@ TYRANO.kag.stat.f.realworld_dialogues = {
         },
         "end_good": {
           "location": "主人公の自宅",
-          "speaker": "",
-          "text": "二人は恋人になり、メルちゃんと三人で暮らすことにした。",
+          "speaker": "フェルト",
+          "text": "……本当ですか？ ありがとうございます。メルちゃん、良かったですね。",
           "end": true,
           "endingEvent": "good",
-          "elapsedMinutes": 60
+          "elapsedMinutes": 60,
+          "character": "felt_smile_mel.png"
         },
         "end_normal": {
           "location": "主人公の自宅",
-          "speaker": "",
-          "text": "フェルトは新居へ移り、メルちゃんと暮らし始める。主人公とは友人として付き合いを続ける。",
+          "speaker": "フェルト",
+          "text": "……そうですか。分かりました。これからも友人としてお付き合いいただけるなら嬉しいです。",
           "end": true,
           "endingEvent": "normal",
-          "elapsedMinutes": 60
+          "elapsedMinutes": 60,
+          "character": "felt_normal_mel.png"
         },
         "n0_extra0": {
           "speaker": "フェルト",
@@ -1575,7 +1646,7 @@ TYRANO.kag.stat.f.realworld_dialogues = {
         },
         "n0_extra3": {
           "speaker": "フェルト",
-          "text": "家族を失ったから、誰かにいてほしいというわけではありません。",
+          "text": "父と母を失ったから、誰かにそばにいてほしいというわけではありません。",
           "next": "n0_extra4",
           "character": "felt_confused_mel.png"
         },
@@ -1601,7 +1672,7 @@ TYRANO.kag.stat.f.realworld_dialogues = {
           "background": "room.jpg",
           "character": "felt_smile_mel.png",
           "speaker": "",
-          "text": "火災から五日が過ぎた。後日、隕石の破片で近くの電気設備が損傷したことが火災の原因だと分かった。フェルトとメルちゃんはまだ自分の家で暮らしている。",
+          "text": "火災から五日が過ぎた。その間に、隕石の破片が近くの電気設備を損傷させたことが火災の原因だったと判明した。フェルトとメルちゃんは、今もここで暮らしている。",
           "next": "opening2"
         },
         "opening2": {
@@ -2285,28 +2356,286 @@ TYRANO.kag.stat.f.realworld_dialogues = {
       "start": "n0",
       "nodes": {
         "n0": {
-          "location": "ファミレス",
-          "background": "cafe.png",
-          "character": null,
           "speaker": "",
-          "text": "ユウスケとファミレスで初対面する。",
-          "next": "n1"
+          "text": "海沿いのカフェに入ると、窓際の席にユウスケさんのアイコンとよく似た男性が座っていた。",
+          "character": "yusuke_normal.png",
+          "next": "hello",
+          "location": "カフェ",
+          "background": "yusuke_cafe.png"
         },
-        "n1": {
-          "location": "ファミレス",
-          "background": "cafe.png",
-          "character": null,
-          "speaker": "",
-          "text": "二人で食事をしながら町や日常について話す。",
-          "next": "n2"
+        "hello": {
+          "speaker": "ユウスケ",
+          "text": "{player}か？ どうも。ユウスケだ。",
+          "next": "greet",
+          "background": "yusuke_cafe.png"
         },
-        "n2": {
-          "location": "ファミレス",
-          "background": "cafe.png",
-          "character": null,
+        "greet": {
+          "speaker": "ユウスケ",
+          "text": "座ってくれ。まだ何も頼んでいないからな。",
+          "choices": [
+            {
+              "text": "はじめまして。",
+              "next": "greet_a",
+              "affection": 1
+            },
+            {
+              "text": "今日はありがとうございます。",
+              "next": "greet_b",
+              "affection": 1
+            },
+            {
+              "text": "すぐに分かりました。",
+              "next": "greet_c",
+              "affection": 1
+            }
+          ],
+          "background": "yusuke_cafe.png"
+        },
+        "greet_a": {
+          "speaker": "ユウスケ",
+          "text": "ああ、よろしく。",
+          "next": "menu",
+          "background": "yusuke_cafe.png"
+        },
+        "greet_b": {
+          "speaker": "ユウスケ",
+          "text": "気にするな。俺も会ってみたかったからな。",
+          "next": "menu",
+          "background": "yusuke_cafe.png"
+        },
+        "greet_c": {
+          "speaker": "ユウスケ",
+          "text": "ああ。アイコンとあまり変わらないだろ。",
+          "next": "menu",
+          "background": "yusuke_cafe.png"
+        },
+        "menu": {
           "speaker": "",
-          "text": "また会いたいと思い、帰宅する。",
-          "end": true
+          "text": "席に着き、メニューを開いた。",
+          "next": "order",
+          "background": "yusuke_cafe.png"
+        },
+        "order": {
+          "speaker": "ユウスケ",
+          "text": "何にする？",
+          "choices": [
+            {
+              "text": "コーヒーにします。",
+              "next": "coffee",
+              "affection": 1
+            },
+            {
+              "text": "紅茶にします。",
+              "next": "tea",
+              "affection": 1
+            },
+            {
+              "text": "おすすめはありますか？",
+              "next": "recommend",
+              "affection": 1
+            }
+          ],
+          "background": "yusuke_cafe.png"
+        },
+        "coffee": {
+          "speaker": "ユウスケ",
+          "text": "じゃあ、俺も同じものにする。",
+          "next": "drink",
+          "background": "yusuke_cafe.png"
+        },
+        "tea": {
+          "speaker": "ユウスケ",
+          "text": "分かった。俺はコーヒーにする。",
+          "next": "drink",
+          "background": "yusuke_cafe.png"
+        },
+        "recommend": {
+          "speaker": "ユウスケ",
+          "text": "ここのコーヒーはうまいぞ。俺はそれにする。",
+          "next": "recommend_accept",
+          "background": "yusuke_cafe.png"
+        },
+        "drink": {
+          "speaker": "",
+          "text": "注文を済ませ、しばらくすると飲み物が運ばれてきた。",
+          "next": "talk",
+          "sceneHour": 13,
+          "sceneMinute": 20,
+          "background": "yusuke_cafe.png"
+        },
+        "talk": {
+          "speaker": "ユウスケ",
+          "text": "こうして話すのは、電話とはまた違うな。",
+          "choices": [
+            {
+              "text": "腕時計、素敵ですね。",
+              "next": "watch",
+              "affection": 1
+            },
+            {
+              "text": "よくこのカフェに来るんですか？",
+              "next": "cafe",
+              "affection": 1
+            },
+            {
+              "text": "この辺りは静かですね。",
+              "next": "quiet",
+              "affection": 1
+            }
+          ],
+          "background": "yusuke_cafe.png"
+        },
+        "watch": {
+          "speaker": "ユウスケ",
+          "text": "これか。母にもらったものでな。長く使っているんだ。",
+          "next": "watch_more",
+          "background": "yusuke_cafe.png"
+        },
+        "watch_more": {
+          "speaker": "",
+          "text": "彼は腕時計にちらりと目を落とした。",
+          "next": "town",
+          "background": "yusuke_cafe.png"
+        },
+        "cafe": {
+          "speaker": "ユウスケ",
+          "text": "たまにな。落ち着いて過ごせるから。",
+          "next": "town",
+          "background": "yusuke_cafe.png"
+        },
+        "quiet": {
+          "speaker": "ユウスケ",
+          "text": "ああ。騒がしくないのがいい。",
+          "next": "town",
+          "background": "yusuke_cafe.png"
+        },
+        "town": {
+          "speaker": "ユウスケ",
+          "text": "この町で気に入った場所は見つかったか？",
+          "character": "yusuke_normal.png",
+          "choices": [
+            {
+              "text": "海沿いの景色が気に入っています。",
+              "next": "town_a",
+              "affection": 1
+            },
+            {
+              "text": "まだあまり出かけていないんです。",
+              "next": "town_b",
+              "affection": 1
+            },
+            {
+              "text": "商店街が気になっています。",
+              "next": "town_c",
+              "affection": 1
+            }
+          ],
+          "background": "yusuke_cafe.png"
+        },
+        "town_a": {
+          "speaker": "ユウスケ",
+          "text": "ああ。海沿いはいいな。",
+          "character": "yusuke_smile.png",
+          "next": "phone",
+          "background": "yusuke_cafe.png"
+        },
+        "town_b": {
+          "speaker": "ユウスケ",
+          "text": "そうか。少しずつ見て回るといい。",
+          "next": "phone",
+          "background": "yusuke_cafe.png"
+        },
+        "town_c": {
+          "speaker": "ユウスケ",
+          "text": "古い店もいくつか残っているからな。",
+          "character": "yusuke_smile.png",
+          "next": "phone",
+          "background": "yusuke_cafe.png"
+        },
+        "phone": {
+          "speaker": "",
+          "text": "ふと、テーブルに置かれた彼のスマートフォンが震えた。",
+          "next": "phone_check",
+          "sceneHour": 14,
+          "sceneMinute": 0,
+          "background": "yusuke_cafe.png"
+        },
+        "phone_check": {
+          "speaker": "ユウスケ",
+          "text": "……悪い。仕事の連絡だ。",
+          "character": "yusuke_serious.png",
+          "next": "phone_reply",
+          "background": "yusuke_cafe.png"
+        },
+        "phone_reply": {
+          "speaker": "",
+          "text": "彼は短く返信すると、スマートフォンをしまった。",
+          "next": "leave",
+          "background": "yusuke_cafe.png"
+        },
+        "leave": {
+          "speaker": "ユウスケ",
+          "text": "悪いが、今日はこの辺にしてもいいか？ 少し戻らないといけなくなった。",
+          "choices": [
+            {
+              "text": "大丈夫です。お仕事頑張ってください。",
+              "next": "leave_a",
+              "affection": 1
+            },
+            {
+              "text": "忙しいのに来てくれてありがとうございます。",
+              "next": "leave_b",
+              "affection": 1
+            },
+            {
+              "text": "また時間があるときに会いましょう。",
+              "next": "leave_c",
+              "affection": 1
+            }
+          ],
+          "background": "yusuke_cafe.png"
+        },
+        "leave_a": {
+          "speaker": "ユウスケ",
+          "text": "ありがとう。助かる。",
+          "character": "yusuke_smile.png",
+          "next": "exit",
+          "background": "yusuke_cafe.png"
+        },
+        "leave_b": {
+          "speaker": "ユウスケ",
+          "text": "いや、来てよかったと思ってる。",
+          "character": "yusuke_smile.png",
+          "next": "exit",
+          "background": "yusuke_cafe.png"
+        },
+        "leave_c": {
+          "speaker": "ユウスケ",
+          "text": "ああ、そうしよう。",
+          "character": "yusuke_smile.png",
+          "next": "exit",
+          "background": "yusuke_cafe.png"
+        },
+        "exit": {
+          "speaker": "ユウスケ",
+          "text": "今日はありがとう。またな。",
+          "next": "depart",
+          "background": "yusuke_cafe.png"
+        },
+        "depart": {
+          "speaker": "",
+          "text": "店を出ると、ユウスケさんは足早に歩いていった。帰宅することにした。",
+          "character": null,
+          "end": true,
+          "sceneHour": 14,
+          "sceneMinute": 10,
+          "background": "yusuke_cafe.png"
+        },
+        "recommend_accept": {
+          "speaker": "{player}",
+          "text": "それでは、同じものをお願いします。",
+          "next": "drink",
+          "background": "yusuke_cafe.png"
         }
       },
       "startTime": {
@@ -2316,13 +2645,13 @@ TYRANO.kag.stat.f.realworld_dialogues = {
       },
       "endTime": {
         "day": 4,
-        "hour": 15,
-        "minute": 0
+        "hour": 14,
+        "minute": 15
       },
       "returnTime": {
         "day": 4,
-        "hour": 17,
-        "minute": 0
+        "hour": 14,
+        "minute": 45
       }
     },
     "kozin_meeting": {
@@ -2606,267 +2935,1289 @@ TYRANO.kag.stat.f.realworld_dialogues = {
       "start": "n0",
       "nodes": {
         "n0": {
-          "location": "夜の公園",
-          "background": null,
-          "character": null,
           "speaker": "",
-          "text": "貧しい母子家庭で育ち、ゲーム機は買えなかったが母と公園で遊んだ日々は幸せだった。",
+          "text": "なかなか寝つけない。飲み物でも買って、少し気分転換をすることにした。",
+          "character": null,
+          "background": "room_night.png",
+          "location": "自宅",
           "next": "n1"
         },
         "n1": {
-          "location": "夜の公園",
-          "background": null,
-          "character": null,
           "speaker": "",
-          "text": "母からもらった腕時計を大切にしている。二人で遊具で遊ぶ。",
+          "text": "夜のコンビニに向かうと、入口の近くに見覚えのある姿があった。",
+          "character": "yusuke_normal.png",
+          "background": "convenience_store_exterior_night.png",
+          "location": "コンビニ",
+          "next": "n2",
+          "elapsedMinutes": 10
+        },
+        "n2": {
+          "speaker": "ユウスケ",
+          "text": "……{player}か。こんな時間に珍しいな。",
+          "choices": [
+            {
+              "text": "眠れなくて、飲み物を買いに来ました。",
+              "next": "n3",
+              "affection": 1
+            },
+            {
+              "text": "少し気分転換に出てきました。",
+              "next": "n3b",
+              "affection": 1
+            }
+          ]
+        },
+        "n3": {
+          "speaker": "ユウスケ",
+          "text": "そうか。俺もちょうど何か買おうと思っていたところだ。",
+          "next": "n4"
+        },
+        "n3b": {
+          "speaker": "ユウスケ",
+          "text": "そうか。少し外の空気を吸うのも悪くないな。",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "ユウスケ",
+          "text": "何か飲むか？ 俺がおごるよ。",
+          "choices": [
+            {
+              "text": "温かい飲み物をお願いします。",
+              "next": "n5a",
+              "affection": 1
+            },
+            {
+              "text": "お茶をお願いします。",
+              "next": "n5b",
+              "affection": 1
+            },
+            {
+              "text": "自分で買いますよ。",
+              "next": "n5c",
+              "affection": 1
+            }
+          ]
+        },
+        "n5a": {
+          "speaker": "ユウスケ",
+          "text": "分かった。中に入るか。",
+          "next": "buy"
+        },
+        "n5b": {
+          "speaker": "ユウスケ",
+          "text": "ああ。",
+          "next": "buy"
+        },
+        "n5c": {
+          "speaker": "ユウスケ",
+          "text": "いいから。今日は俺におごらせてくれ。",
+          "character": "yusuke_smile.png",
+          "next": "buy"
+        },
+        "n6": {
+          "speaker": "",
+          "text": "店を出ると、ユウスケさんが飲み物を手渡してくれた。",
+          "next": "n7",
+          "elapsedMinutes": 15,
+          "background": "convenience_store_exterior_night.png",
+          "character": "yusuke_normal.png"
+        },
+        "n7": {
+          "speaker": "ユウスケ",
+          "text": "少し座っていくか？ 近くに公園がある。",
+          "next": "n8"
+        },
+        "n8": {
+          "speaker": "",
+          "text": "二人で公園のベンチに腰掛けた。夜風が心地よい。",
+          "character": "yusuke_normal.png",
+          "background": "park_night.png",
+          "location": "公園",
+          "next": "n9",
+          "elapsedMinutes": 20
+        },
+        "n9": {
+          "speaker": "ユウスケ",
+          "text": "夜は静かでいいな。",
+          "choices": [
+            {
+              "text": "夜に散歩することが多いんですか？",
+              "next": "n10a",
+              "affection": 1
+            },
+            {
+              "text": "昼間と違った雰囲気ですね。",
+              "next": "n10b",
+              "affection": 1
+            },
+            {
+              "text": "ユウスケさんも眠れないんですか？",
+              "next": "n10c",
+              "affection": 1
+            }
+          ]
+        },
+        "n10a": {
+          "speaker": "ユウスケ",
+          "text": "たまにな。仕事が終わってから歩くことがある。",
+          "next": "n11"
+        },
+        "n10b": {
+          "speaker": "ユウスケ",
+          "text": "ああ。この時間なら人もほとんどいない。",
+          "next": "n11"
+        },
+        "n10c": {
+          "speaker": "ユウスケ",
+          "text": "今日は少し外の空気を吸いたかっただけだ。",
+          "next": "n11"
+        },
+        "n11": {
+          "speaker": "",
+          "text": "街灯の下で、二人でしばらく飲み物を飲んだ。",
+          "next": "game_q",
+          "elapsedMinutes": 35
+        },
+        "n12": {
+          "speaker": "ユウスケ",
+          "text": "少しは気分転換になったか？",
+          "choices": [
+            {
+              "text": "はい。気分が落ち着きました。",
+              "next": "n13a",
+              "affection": 1
+            },
+            {
+              "text": "もう少し話していたいです。",
+              "next": "n13b",
+              "affection": 1
+            }
+          ]
+        },
+        "n13a": {
+          "speaker": "ユウスケ",
+          "text": "それならよかった。",
+          "character": "yusuke_smile.png",
+          "next": "n14"
+        },
+        "n13b": {
+          "speaker": "ユウスケ",
+          "text": "……そうか。じゃあ、もう少しだけな。",
+          "character": "yusuke_smile.png",
+          "next": "n13_extra"
+        },
+        "n14": {
+          "speaker": "ユウスケ",
+          "text": "そろそろ帰るか。夜更かししすぎるなよ。",
+          "next": "n15",
+          "elapsedMinutes": 45
+        },
+        "n15": {
+          "speaker": "",
+          "text": "飲み物のお礼を言い、帰宅した。",
+          "character": null,
           "end": true
+        },
+        "n13_extra": {
+          "speaker": "",
+          "text": "それからもう少し、他愛のない話をして過ごした。",
+          "next": "n14",
+          "elapsedMinutes": 44
+        },
+        "buy": {
+          "speaker": "",
+          "text": "二人で店に入り、飲み物を選んだ。",
+          "background": "convenience_store_night.png",
+          "character": null,
+          "next": "n6"
+        },
+        "game_q": {
+          "speaker": "{player}",
+          "text": "ユウスケさんは、昔はどんなことをして遊んでいたんですか？",
+          "next": "game_a"
+        },
+        "game_a": {
+          "speaker": "ユウスケ",
+          "text": "うちは金に余裕がなくてな。ゲーム機もなかった。母がよく公園で遊んでくれたんだ。",
+          "next": "game_q2"
+        },
+        "game_q2": {
+          "speaker": "{player}",
+          "text": "そうだったんですね。ゲームセンターにも行ったことがないんですか？",
+          "next": "game_a2"
+        },
+        "game_a2": {
+          "speaker": "ユウスケ",
+          "text": "ああ。子供の頃は縁がなかったし、大人になってからは仕事ばかりでな。",
+          "next": "game_a3"
+        },
+        "game_a3": {
+          "speaker": "ユウスケ",
+          "text": "商店街の近くに一軒あるだろ。どんなところか、一度くらい入ってみたいな。",
+          "next": "game_player"
+        },
+        "game_player": {
+          "speaker": "{player}",
+          "text": "いろんなゲームがありますし、見て回るだけでも面白いですよ。",
+          "next": "game_reply"
+        },
+        "game_reply": {
+          "speaker": "ユウスケ",
+          "text": "そうか。今度のぞいてみるか。",
+          "next": "game_pause"
+        },
+        "game_pause": {
+          "speaker": "",
+          "text": "その後も他愛のない話をしているうちに、飲み物がなくなった。",
+          "next": "n12"
         }
       },
-      "trigger": "other",
-      "gapDays": 3,
-      "startHour": 15,
-      "durationMinutes": 90
+      "trigger": "auto",
+      "gapDays": 2,
+      "startHour": 23,
+      "durationMinutes": 50,
+      "chatHour": 22
     },
     "route_02": {
       "start": "n0",
       "nodes": {
         "n0": {
-          "location": "ゲームセンター",
-          "background": null,
-          "character": null,
           "speaker": "",
-          "text": "夢中になって遊ぶユウスケが暑くなりジャケットを脱ぐ。",
+          "text": "町の小さなゲームセンターにやってきた。年季の入った筐体が並んでいる。",
+          "character": "yusuke_normal.png",
+          "background": "arcade.png",
+          "location": "ゲームセンター",
           "next": "n1"
         },
         "n1": {
-          "location": "ゲームセンター",
-          "background": null,
-          "character": null,
-          "speaker": "",
-          "text": "首に巻いていたものは肌着の穴から伸びる左右の乳首の毛だった。",
+          "speaker": "ユウスケ",
+          "text": "こういうところなんだな。思ったよりいろんなゲームがある。",
           "next": "n2"
         },
         "n2": {
-          "location": "ゲームセンター",
-          "background": null,
-          "character": null,
           "speaker": "ユウスケ",
-          "text": "これか？ 茂だ。",
+          "text": "この筐体、二人で遊べるみたいだな。やったことあるか？",
           "choices": [
             {
-              "text": "話を続ける",
-              "next": "continue_end"
+              "text": "格闘ゲームですね。やってみますか？",
+              "next": "n3a",
+              "affection": 1
             },
             {
-              "text": "気持ち悪い。そんな毛は馬鹿らしい",
-              "next": "bad_end"
+              "text": "あまりやったことがないです。",
+              "next": "n3b",
+              "affection": 1
+            },
+            {
+              "text": "対戦しましょう。",
+              "next": "n3c",
+              "affection": 1
             }
           ]
         },
-        "continue_end": {
-          "location": "ゲームセンター",
-          "text": "そのまま話を続けた。",
-          "end": true
+        "n3a": {
+          "speaker": "ユウスケ",
+          "text": "ああ。やってみるか。",
+          "next": "fight"
+        },
+        "n3b": {
+          "speaker": "ユウスケ",
+          "text": "操作はここに書いてあるな。パンチ、キック、ガードか。",
+          "next": "fight"
+        },
+        "n3c": {
+          "speaker": "ユウスケ",
+          "text": "いいぞ。手加減はしないからな。",
+          "character": "yusuke_smile.png",
+          "next": "fight"
+        },
+        "fight": {
+          "speaker": "",
+          "text": "ユウスケさんと対戦することになった。",
+          "next": "result",
+          "minigame": "fight"
+        },
+        "result": {
+          "speaker": "ユウスケ",
+          "text": "{fightResult}",
+          "character": "yusuke_smile.png",
+          "next": "n4",
+          "elapsedMinutes": 25
+        },
+        "n4": {
+          "speaker": "ユウスケ",
+          "text": "……暑いな。",
+          "character": "yusuke_normal.png",
+          "next": "n5"
+        },
+        "n5": {
+          "speaker": "",
+          "text": "彼はジャケットを脱いだ。",
+          "next": "n6",
+          "character": "yusuke_reveal.png"
+        },
+        "n6": {
+          "speaker": "",
+          "text": "首に巻かれた黒い束が、シャツの左右の穴へと続いている。",
+          "character": "yusuke_reveal.png",
+          "next": "n7"
+        },
+        "n7": {
+          "speaker": "{player}",
+          "text": "……そのマフラー、どうなってるんですか？",
+          "next": "n8"
+        },
+        "n8": {
+          "speaker": "ユウスケ",
+          "text": "これは乳首の毛だ。茂と呼んでいる。",
+          "next": "n9"
+        },
+        "n9": {
+          "speaker": "{player}",
+          "text": "……乳首の毛、ですか？",
+          "next": "n10"
+        },
+        "n10": {
+          "speaker": "ユウスケ",
+          "text": "ああ。長いから首に巻いているんだ。",
+          "choices": [
+            {
+              "text": "……長すぎませんか？",
+              "next": "n11a",
+              "affection": 1
+            },
+            {
+              "text": "名前までつけているんですか？",
+              "next": "n11b",
+              "affection": 1
+            },
+            {
+              "text": "気持ち悪い。",
+              "next": "bad_react",
+              "affection": 0
+            }
+          ]
+        },
+        "n11a": {
+          "speaker": "ユウスケ",
+          "text": "片方で五メートルくらいあるな。",
+          "next": "n12"
+        },
+        "n11b": {
+          "speaker": "ユウスケ",
+          "text": "ああ。昔から一緒にいるからな。",
+          "next": "n12"
+        },
+        "n12": {
+          "speaker": "{player}",
+          "text": "それを首に巻いていたんですか……。",
+          "next": "n13"
+        },
+        "n13": {
+          "speaker": "ユウスケ",
+          "text": "ああ。暖かいし、邪魔にもならないからな。",
+          "next": "n14"
+        },
+        "n14": {
+          "speaker": "",
+          "text": "ユウスケさんは何事もなかったように、別の筐体に目を向けた。",
+          "next": "n15"
+        },
+        "n15": {
+          "speaker": "ユウスケ",
+          "text": "せっかくだ。もう一つやっていくか。",
+          "next": "n16"
+        },
+        "n16": {
+          "speaker": "",
+          "text": "不可思議な光景が頭から離れないまま、しばらく二人で遊んだ。",
+          "character": null,
+          "end": true,
+          "elapsedMinutes": 80
+        },
+        "bad_react": {
+          "speaker": "ユウスケ",
+          "text": "……そうか。",
+          "character": "yusuke_sad.png",
+          "next": "bad_leave"
+        },
+        "bad_leave": {
+          "speaker": "",
+          "text": "ユウスケさんは静かにジャケットを着直した。",
+          "character": "yusuke_normal.png",
+          "next": "bad_end"
         },
         "bad_end": {
-          "location": "ゲームセンター",
-          "text": "相手は傷つき、関係は途絶えた。",
+          "speaker": "ユウスケ",
+          "text": "悪い。今日は帰る。",
+          "character": "yusuke_serious.png",
           "end": true,
           "endingEvent": "bad"
         }
       },
       "trigger": "player",
-      "gapDays": 4,
+      "gapDays": 3,
       "startHour": 13,
-      "durationMinutes": 90
+      "durationMinutes": 90,
+      "chatHour": 10,
+      "chatMinute": 42
     },
     "route_03": {
       "start": "n0",
       "nodes": {
         "n0": {
-          "location": "夕暮れの海岸",
-          "background": "beach_sunset.png",
-          "character": null,
           "speaker": "",
-          "text": "電気代を払えなかった頃は茂に包まって寒さをしのいだと語る。",
+          "text": "夕暮れの海岸に着き、砂浜のそばの堤防に二人で腰掛けた。海から少し冷たい風が吹いている。",
+          "character": "yusuke_normal.png",
+          "background": "beach_seawall_evening.png",
+          "location": "海岸",
           "next": "n1"
         },
         "n1": {
-          "location": "夕暮れの海岸",
-          "background": "beach_sunset.png",
-          "character": null,
-          "speaker": "",
-          "text": "苦楽を共にするうちに、いつからか茂と名付けた。",
-          "next": "n2"
+          "speaker": "ユウスケ",
+          "text": "今日は風があるな。",
+          "choices": [
+            {
+              "text": "茂は暖かそうですね。",
+              "next": "n2a",
+              "affection": 1
+            },
+            {
+              "text": "海の近くだと、やっぱり冷えますね。",
+              "next": "n2b",
+              "affection": 1
+            },
+            {
+              "text": "ユウスケさんは寒くないんですか？",
+              "next": "n2c",
+              "affection": 1
+            }
+          ]
         },
-        "n2": {
-          "location": "夕暮れの海岸",
-          "background": "beach_sunset.png",
-          "character": null,
-          "speaker": "",
-          "text": "隣に座るユウスケが片側を差し出す。",
+        "n2a": {
+          "speaker": "ユウスケ",
+          "text": "ああ。かなり暖かいぞ。昔はずいぶん助けられた。",
+          "next": "n3"
+        },
+        "n2b": {
+          "speaker": "ユウスケ",
+          "text": "ああ。海風は冷たいな。こういうときは茂が役に立つ。昔はもっと世話になった。",
+          "next": "n3"
+        },
+        "n2c": {
+          "speaker": "ユウスケ",
+          "text": "俺は平気だ。茂があるからな。昔はずいぶん助けられた。",
           "next": "n3"
         },
         "n3": {
-          "location": "夕暮れの海岸",
-          "background": "beach_sunset.png",
-          "character": null,
           "speaker": "ユウスケ",
-          "text": "ほら、冷えるだろう。お前も。",
-          "end": true
+          "text": "昔は金がなくてな。暖房もろくにつけられなかった。",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "",
+          "text": "彼は以前の暮らしについて、ぽつぽつと話した。",
+          "character": null,
+          "background": "yusuke_flashback.png",
+          "location": "回想",
+          "next": "n5"
+        },
+        "n5": {
+          "speaker": "ユウスケ",
+          "text": "薄い布団しかなくて、冬は茂にくるまって寝ていた。",
+          "next": "n6"
+        },
+        "n6": {
+          "speaker": "ユウスケ",
+          "text": "苦楽を共にしてきたからな。いつの間にか名前までつけていた。",
+          "next": "n7"
+        },
+        "n7": {
+          "speaker": "",
+          "text": "ユウスケさんは海を眺めながら、首元に手をやった。",
+          "character": "yusuke_normal.png",
+          "background": "beach_seawall_evening.png",
+          "location": "海岸",
+          "next": "n8"
+        },
+        "n8": {
+          "speaker": "ユウスケ",
+          "text": "今は昔ほど困ってないが、手放す気はないな。",
+          "next": "walk_question"
+        },
+        "n9": {
+          "speaker": "",
+          "text": "冷たい風が吹き、思わず肩をすくめた。",
+          "next": "n10"
+        },
+        "n10": {
+          "speaker": "ユウスケ",
+          "text": "寒いか？",
+          "next": "n11"
+        },
+        "n11": {
+          "speaker": "ユウスケ",
+          "text": "ほら。寒いなら、お前も使うか。",
+          "character": null,
+          "background": "yusuke_beach_shigeru.png",
+          "next": "n12"
+        },
+        "n12": {
+          "speaker": "",
+          "text": "彼は首元から伸びる茂の片方をこちらに差し出した。",
+          "choices": [
+            {
+              "text": "……借りてもいいんですか？",
+              "next": "n13a",
+              "affection": 2
+            },
+            {
+              "text": "ありがとうございます。",
+              "next": "n13b",
+              "affection": 2
+            },
+            {
+              "text": "大丈夫です。気持ちだけ受け取ります。",
+              "next": "n13c",
+              "affection": 0
+            }
+          ]
+        },
+        "n13a": {
+          "speaker": "ユウスケ",
+          "text": "ああ。暖かいぞ。",
+          "next": "n14a"
+        },
+        "n13b": {
+          "speaker": "ユウスケ",
+          "text": "気にするな。",
+          "next": "n14a"
+        },
+        "n13c": {
+          "speaker": "ユウスケ",
+          "text": "そうか。冷えないようにな。",
+          "next": "n14b"
+        },
+        "n14a": {
+          "speaker": "",
+          "text": "そっと茂を受け取った。思っていたよりも暖かい。",
+          "next": "n15"
+        },
+        "n14b": {
+          "speaker": "",
+          "text": "ユウスケさんは茂を首元へ戻した。",
+          "character": "yusuke_normal.png",
+          "background": "beach_seawall_evening.png",
+          "next": "n15"
+        },
+        "n15": {
+          "speaker": "",
+          "text": "波の音を聞きながら、しばらく二人で過ごした。帰る時間になり、堤防を後にした。",
+          "end": true,
+          "elapsedMinutes": 55
+        },
+        "walk_question": {
+          "speaker": "{player}",
+          "text": "散歩する時も、いつも首に巻いているんですか？",
+          "next": "walk_answer"
+        },
+        "walk_answer": {
+          "speaker": "ユウスケ",
+          "text": "いつもじゃない。たまに茂を開放して散歩するんだ。",
+          "next": "n9"
         }
       },
       "trigger": "other",
       "gapDays": 3,
       "startHour": 17,
-      "durationMinutes": 90
+      "durationMinutes": 65,
+      "chatHour": 14,
+      "chatMinute": 18
     },
     "route_04": {
       "start": "n0",
       "nodes": {
         "n0": {
-          "location": "イタリアンレストラン",
-          "background": null,
-          "character": null,
           "speaker": "",
-          "text": "ユウスケの店で新発売の数量限定イカスミパスタを食べる。",
+          "text": "教えてもらった住所に着くと、落ち着いた雰囲気のイタリアンレストランがあった。",
+          "character": null,
+          "background": "yusuke_restaurant_exterior.png",
+          "location": "イタリアンレストラン",
           "next": "n1"
         },
         "n1": {
-          "location": "イタリアンレストラン",
-          "background": null,
-          "character": null,
+          "speaker": "",
+          "text": "店に入ると、白いコックコートを着たユウスケさんが迎えてくれた。",
+          "character": "yusuke_chef.png",
+          "background": "yusuke_restaurant.png",
+          "next": "n2"
+        },
+        "n2": {
           "speaker": "ユウスケ",
-          "text": "最近不審者が出るらしいな。",
-          "end": true
+          "text": "来てくれたか。ゆっくりしていってくれ。",
+          "choices": [
+            {
+              "text": "ご自分で料理もされるんですか？",
+              "next": "n3a",
+              "affection": 1
+            },
+            {
+              "text": "その服、似合っていますね。",
+              "next": "n3b",
+              "affection": 1
+            },
+            {
+              "text": "素敵なお店ですね。",
+              "next": "n3c",
+              "affection": 1
+            }
+          ]
+        },
+        "n3a": {
+          "speaker": "ユウスケ",
+          "text": "ああ。店の経営だけじゃなく、厨房にも立っている。",
+          "next": "n4"
+        },
+        "n3b": {
+          "speaker": "ユウスケ",
+          "text": "ありがとう。普段はここでシェフもやっているんだ。",
+          "next": "n4"
+        },
+        "n3c": {
+          "speaker": "ユウスケ",
+          "text": "ありがとう。料理も俺が作っているんだ。",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "ユウスケ",
+          "text": "今日はぜひ食べてもらいたくてな。",
+          "next": "n5"
+        },
+        "n5": {
+          "speaker": "ユウスケ",
+          "text": "新しいイカスミパスタを作ったんだ。特別な麺を使ってるから数量限定だが。",
+          "next": "n6"
+        },
+        "n6": {
+          "speaker": "",
+          "text": "しばらくすると、ユウスケさんが皿を運んできた。",
+          "character": null,
+          "background": "yusuke_ink_pasta.png",
+          "next": "n7",
+          "elapsedMinutes": 20
+        },
+        "n7": {
+          "speaker": "",
+          "text": "ソースだけでなく、麺まで真っ黒だ。おそるおそる口に運ぶ。",
+          "choices": [
+            {
+              "text": "……おいしい！",
+              "next": "n8a",
+              "affection": 2
+            },
+            {
+              "text": "こんなパスタ、初めて食べました。",
+              "next": "n8b",
+              "affection": 2
+            },
+            {
+              "text": "見た目と違って食べやすいですね。",
+              "next": "n8c",
+              "affection": 1
+            }
+          ]
+        },
+        "n8a": {
+          "speaker": "ユウスケ",
+          "text": "そうか。よかった。",
+          "background": "yusuke_restaurant_smile.png",
+          "next": "n9"
+        },
+        "n8b": {
+          "speaker": "ユウスケ",
+          "text": "そうか。ゆっくり味わってくれ。",
+          "background": "yusuke_restaurant_smile.png",
+          "next": "n9"
+        },
+        "n8c": {
+          "speaker": "ユウスケ",
+          "text": "気に入ってくれたなら何よりだ。",
+          "background": "yusuke_restaurant_smile.png",
+          "next": "n9"
+        },
+        "n9": {
+          "speaker": "",
+          "text": "食事を続けると、向かいのユウスケさんがふっと微笑んだ。",
+          "next": "n10"
+        },
+        "n10": {
+          "speaker": "ユウスケ",
+          "text": "……うまそうに食べるな、お前。",
+          "next": "n11"
+        },
+        "n11": {
+          "speaker": "{player}",
+          "text": "だって、本当においしいですから。",
+          "next": "n12"
+        },
+        "n12": {
+          "speaker": "ユウスケ",
+          "text": "そうか。",
+          "next": "n13"
+        },
+        "n13": {
+          "speaker": "",
+          "text": "彼は満足そうな表情を浮かべていた。",
+          "next": "n14",
+          "elapsedMinutes": 45
+        },
+        "n14": {
+          "speaker": "ユウスケ",
+          "text": "ゆっくりできたか？",
+          "character": "yusuke_chef.png",
+          "background": "yusuke_restaurant.png",
+          "next": "n15"
+        },
+        "n15": {
+          "speaker": "{player}",
+          "text": "はい。ごちそうさまでした。",
+          "next": "n16"
+        },
+        "n16": {
+          "speaker": "ユウスケ",
+          "text": "そういえば最近、この辺りで不審者が出るらしいな。",
+          "choices": [
+            {
+              "text": "この辺りでですか？",
+              "next": "n17a",
+              "affection": 1
+            },
+            {
+              "text": "どんな不審者ですか？",
+              "next": "n17b",
+              "affection": 1
+            },
+            {
+              "text": "夜は気をつけないとですね。",
+              "next": "n17c",
+              "affection": 1
+            }
+          ]
+        },
+        "n17a": {
+          "speaker": "ユウスケ",
+          "text": "ああ。夜に出るらしい。気をつけろよ。",
+          "next": "n18"
+        },
+        "n17b": {
+          "speaker": "ユウスケ",
+          "text": "黒っぽい何かが歩いているとか。よく分からないが。",
+          "next": "n18"
+        },
+        "n17c": {
+          "speaker": "ユウスケ",
+          "text": "ああ。気をつけろよ。",
+          "next": "n18"
+        },
+        "n18": {
+          "speaker": "ユウスケ",
+          "text": "また食べに来てくれ。",
+          "next": "n19"
+        },
+        "n19": {
+          "speaker": "",
+          "text": "お礼を言い、店を後にした。",
+          "character": null,
+          "background": "yusuke_restaurant_exterior.png",
+          "end": true,
+          "elapsedMinutes": 70
         }
       },
       "trigger": "other",
-      "gapDays": 5,
+      "gapDays": 4,
       "startHour": 12,
-      "durationMinutes": 90
+      "durationMinutes": 80,
+      "chatHour": 10,
+      "chatMinute": 35
     },
     "route_05": {
       "start": "n0",
       "nodes": {
         "n0": {
-          "location": "丘の展望台",
-          "background": null,
-          "character": null,
           "speaker": "",
-          "text": "老朽化した手すりが壊れ、主人公が転落しかける。",
+          "text": "ユウスケさんと丘に登った。夕日に照らされた町と海が一望できる。",
+          "character": "yusuke_normal.png",
+          "background": "hill_overlook_evening.png",
+          "location": "丘",
           "next": "n1"
         },
         "n1": {
-          "location": "丘の展望台",
-          "background": null,
-          "character": null,
-          "speaker": "",
-          "text": "ユウスケの左右の茂をつかみ、引き上げられる。",
-          "next": "n2"
+          "speaker": "ユウスケ",
+          "text": "ここはよく来るんだ。景色がいいだろ。",
+          "choices": [
+            {
+              "text": "きれいですね。",
+              "next": "n2a",
+              "affection": 1
+            },
+            {
+              "text": "町全体が見えますね。",
+              "next": "n2b",
+              "affection": 1
+            }
+          ]
         },
-        "n2": {
-          "location": "丘の展望台",
-          "background": null,
-          "character": null,
-          "speaker": "",
-          "text": "茂が大量に抜け、ユウスケが倒れる。",
+        "n2a": {
+          "speaker": "ユウスケ",
+          "text": "ああ。何も考えずに過ごすにはちょうどいい。",
+          "next": "n3"
+        },
+        "n2b": {
+          "speaker": "ユウスケ",
+          "text": "そうだな。ここからだと小さく見える。",
           "next": "n3"
         },
         "n3": {
-          "location": "丘の展望台",
-          "background": null,
-          "character": null,
           "speaker": "",
-          "text": "目の前には倒れたユウスケ。主人公は両手に茂を握ったまま叫ぶ。「ユウスケ！！ 茂がぁああああ！！」",
+          "text": "もう少し海をよく見ようと、古びた木の手すりに近づいた。",
+          "character": null,
           "next": "n4"
         },
         "n4": {
-          "location": "丘の展望台",
-          "background": null,
-          "character": null,
           "speaker": "",
-          "text": "ユウスケは主人公の無事を喜ぶが、茂を失って悲しむ。",
-          "end": true
+          "text": "手を添えた瞬間、嫌な音がした。",
+          "next": "n5",
+          "sound": "rail_crack"
+        },
+        "n5": {
+          "speaker": "",
+          "text": "柵が崩れ、足元から地面が消えた。",
+          "background": "hill_overlook_broken_evening.png",
+          "next": "n6"
+        },
+        "n6": {
+          "speaker": "",
+          "text": "……！",
+          "background": null,
+          "next": "n7",
+          "blackout": true
+        },
+        "n7": {
+          "speaker": "ユウスケ",
+          "text": "おい！ これに掴まれ！！",
+          "next": "n8",
+          "blackout": true
+        },
+        "n8": {
+          "speaker": "",
+          "text": "目を開けると、二本の黒い毛束がロープのように束ねられていた。夢中で掴む。",
+          "character": null,
+          "background": "yusuke_rescue.png",
+          "next": "n9"
+        },
+        "n9": {
+          "speaker": "ユウスケ",
+          "text": "ぐっ……！ 離すな……っ！！",
+          "next": "n10"
+        },
+        "n10": {
+          "speaker": "",
+          "text": "ユウスケさんは茂の根元を両手で掴み、顔を真っ赤にして踏ん張っている。",
+          "next": "n11"
+        },
+        "n11": {
+          "speaker": "ユウスケ",
+          "text": "うおおおおおおっ！！",
+          "next": "n12"
+        },
+        "n12": {
+          "speaker": "",
+          "text": "勢いよく引き上げられ、地面に倒れ込んだ。",
+          "background": null,
+          "next": "n13",
+          "blackout": true
+        },
+        "n13": {
+          "speaker": "",
+          "text": "しばらくして目を開ける。手には大量のちぎれた茂が握られ、目の前ではユウスケさんが白目をむいて泡を吹いて倒れていた。",
+          "character": null,
+          "background": "yusuke_rescue_after.png",
+          "next": "n14"
+        },
+        "n14": {
+          "speaker": "{player}",
+          "text": "ユウスケさん！！ 茂がぁああああ！！",
+          "next": "n15"
+        },
+        "n15": {
+          "speaker": "",
+          "text": "慌ててユウスケさんに声をかける。",
+          "next": "n16"
+        },
+        "n16": {
+          "speaker": "{player}",
+          "text": "ユウスケさん……！ 大丈夫ですか？",
+          "next": "n17"
+        },
+        "n17": {
+          "speaker": "ユウスケ",
+          "text": "……う、うう……。",
+          "next": "recover_stand"
+        },
+        "n18": {
+          "speaker": "ユウスケ",
+          "text": "お前……怪我はないか……？",
+          "next": "n19",
+          "background": "hill_overlook_broken_evening.png",
+          "character": "yusuke_rescue_stand.png"
+        },
+        "n19": {
+          "speaker": "{player}",
+          "text": "大丈夫です。でも……茂が……。",
+          "next": "n20"
+        },
+        "n20": {
+          "speaker": "ユウスケ",
+          "text": "……そうか。なら……いい。",
+          "next": "n21"
+        },
+        "n21": {
+          "speaker": "",
+          "text": "ユウスケさんが歩けるようになるまで待ち、二人で丘を下りた。その後、念のため二人で病院に行き、診察を受けた。",
+          "background": null,
+          "end": true,
+          "blackout": true,
+          "elapsedMinutes": 60,
+          "character": null
+        },
+        "recover_stand": {
+          "speaker": "",
+          "text": "しばらくすると、ユウスケさんはゆっくりと立ち上がった。首元からは茂が消えていた。",
+          "background": "hill_overlook_broken_evening.png",
+          "character": "yusuke_rescue_stand.png",
+          "next": "n18"
         }
       },
-      "trigger": "other",
-      "gapDays": 4,
-      "startHour": 16,
-      "durationMinutes": 90
+      "trigger": "player",
+      "gapDays": 3,
+      "startHour": 17,
+      "durationMinutes": 75,
+      "chatHour": 13,
+      "chatMinute": 12
     },
     "route_06": {
       "start": "n0",
       "nodes": {
         "n0": {
-          "location": "イタリアンレストラン",
-          "background": null,
-          "character": null,
           "speaker": "",
-          "text": "ユウスケは抜けた茂で作ったマフラーを巻いている。",
+          "text": "数日後、ユウスケさんを訪ねた。",
+          "character": "yusuke_after_normal.png",
+          "background": "yusuke_room.png",
+          "location": "ユウスケの自宅",
           "next": "n1"
         },
         "n1": {
-          "location": "イタリアンレストラン",
-          "background": null,
-          "character": null,
-          "speaker": "",
-          "text": "UMAの目撃情報が途絶えた。",
+          "speaker": "ユウスケ",
+          "text": "来たか。まあ、座ってくれ。",
           "next": "n2"
         },
         "n2": {
-          "location": "イタリアンレストラン",
-          "background": null,
-          "character": null,
+          "speaker": "{player}",
+          "text": "本当にありがとうございました。……茂のこと、ごめんなさい。",
+          "next": "n3"
+        },
+        "n3": {
           "speaker": "ユウスケ",
-          "text": "そうか。不審者がいなくなったのは良いことだな。",
-          "end": true
+          "text": "気にするな。たまに抜けることもあるからな。",
+          "character": "yusuke_after_smile.png",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "",
+          "text": "……たまに抜ける？ ふと、先日食べた真っ黒な麺を思い出した。",
+          "next": "n5"
+        },
+        "n5": {
+          "speaker": "ユウスケ",
+          "text": "どうした？",
+          "character": "yusuke_after_normal.png",
+          "next": "n6"
+        },
+        "n6": {
+          "speaker": "",
+          "text": "聞いてはいけない気がした。",
+          "choices": [
+            {
+              "text": "何でもないです。",
+              "next": "n7a",
+              "affection": 1
+            },
+            {
+              "text": "茂はどうなったんですか？",
+              "next": "n7b",
+              "affection": 1
+            },
+            {
+              "text": "本当に無事でよかったです。",
+              "next": "n7c",
+              "affection": 1
+            }
+          ]
+        },
+        "n7a": {
+          "speaker": "ユウスケ",
+          "text": "そうか。",
+          "next": "n8"
+        },
+        "n7b": {
+          "speaker": "ユウスケ",
+          "text": "拾った分は取ってある。長い付き合いだったからな。",
+          "character": "yusuke_after_sad.png",
+          "next": "n8"
+        },
+        "n7c": {
+          "speaker": "ユウスケ",
+          "text": "ああ。大した怪我がなくて何よりだ。",
+          "character": "yusuke_after_smile.png",
+          "next": "n8"
+        },
+        "n8": {
+          "speaker": "ユウスケ",
+          "text": "茂がいなくなったのは寂しいが……お前が無事でよかった。",
+          "character": "yusuke_after_serious.png",
+          "next": "n9"
+        },
+        "n9": {
+          "speaker": "{player}",
+          "text": "……ありがとうございます。",
+          "next": "n10"
+        },
+        "n10": {
+          "speaker": "ユウスケ",
+          "text": "そんな顔をするな。ほら、何か飲むか。",
+          "character": "yusuke_after_smile.png",
+          "next": "n11"
+        },
+        "n11": {
+          "speaker": "",
+          "text": "その後、ふだん通りの話をしながら、少しのんびり過ごした。",
+          "next": "rumor_q",
+          "elapsedMinutes": 50
+        },
+        "n12": {
+          "speaker": "",
+          "text": "少し気になったが、それ以上は聞かず、ユウスケさんの家を後にした。",
+          "character": null,
+          "background": "street.png",
+          "end": true,
+          "location": "商店街"
+        },
+        "rumor_q": {
+          "speaker": "{player}",
+          "text": "そういえば、お店で言っていた不審者は最近も出るんですか？",
+          "next": "rumor_a"
+        },
+        "rumor_a": {
+          "speaker": "ユウスケ",
+          "text": "いや、最近はそういう話を聞かなくなったな。",
+          "character": "yusuke_after_serious.png",
+          "next": "n12"
+        }
+      },
+      "trigger": "other",
+      "gapDays": 2,
+      "startHour": 13,
+      "durationMinutes": 60,
+      "chatHour": 11,
+      "chatMinute": 6
+    },
+    "route_07": {
+      "start": "n0",
+      "nodes": {
+        "n0": {
+          "speaker": "",
+          "text": "夕方、教えてもらった駄菓子屋の前へ向かった。ユウスケさんの首には、見覚えのある黒いマフラーが巻かれていた。",
+          "character": "yusuke_normal.png",
+          "background": "dagashiya_exterior_evening.png",
+          "location": "駄菓子屋",
+          "next": "scarf_q"
+        },
+        "n1": {
+          "speaker": "ユウスケ",
+          "text": "この店、昔よく来たんだ。",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "ユウスケ",
+          "text": "久しぶりに寄っていかないか？",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "",
+          "text": "店の中には色とりどりの駄菓子が並んでいる。",
+          "background": "dagashiya_evening.png",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "ユウスケ",
+          "text": "こういうの、今でもあるんだな。何か食べるか？",
+          "choices": [
+            {
+              "text": "ラムネがいいです。",
+              "next": "n5a",
+              "affection": 1
+            },
+            {
+              "text": "チョコのお菓子がいいです。",
+              "next": "n5b",
+              "affection": 1
+            },
+            {
+              "text": "ユウスケさんのおすすめで。",
+              "next": "n5c",
+              "affection": 1
+            }
+          ]
+        },
+        "n5a": {
+          "speaker": "ユウスケ",
+          "text": "ああ。昔よく買ったな。",
+          "character": "yusuke_smile.png",
+          "next": "n6"
+        },
+        "n5b": {
+          "speaker": "ユウスケ",
+          "text": "いいな。俺も一つ買うか。",
+          "character": "yusuke_smile.png",
+          "next": "n6"
+        },
+        "n5c": {
+          "speaker": "ユウスケ",
+          "text": "じゃあ、これにするか。",
+          "character": "yusuke_smile.png",
+          "next": "n6"
+        },
+        "n6": {
+          "speaker": "",
+          "text": "駄菓子を買い、二人で公園に向かった。",
+          "character": "yusuke_normal.png",
+          "background": "park_evening.png",
+          "location": "公園",
+          "next": "n7",
+          "elapsedMinutes": 20
+        },
+        "n7": {
+          "speaker": "",
+          "text": "ベンチに座り、買った駄菓子を一つずつ開けた。",
+          "next": "n8"
+        },
+        "n8": {
+          "speaker": "ユウスケ",
+          "text": "……こういう時間、ずいぶん久しぶりだ。",
+          "next": "n9"
+        },
+        "n9": {
+          "speaker": "ユウスケ",
+          "text": "店を始めてからは、仕事のことばかり考えていたからな。",
+          "next": "n10"
+        },
+        "n10": {
+          "speaker": "ユウスケ",
+          "text": "うまくいくのは嬉しい。それでも、いつの間にかこういう何でもない時間を忘れていた。",
+          "next": "n11"
+        },
+        "n11": {
+          "speaker": "ユウスケ",
+          "text": "お前といると、何でもないことが妙に楽しいんだ。",
+          "character": "yusuke_smile.png",
+          "next": "n12"
+        },
+        "n12": {
+          "speaker": "ユウスケ",
+          "text": "楽しそうに食事をしたり、ただ座って話したり……。",
+          "next": "n13"
+        },
+        "n13": {
+          "speaker": "ユウスケ",
+          "text": "……ずっとこんな時間が続けばいいと思っている。",
+          "character": "yusuke_serious.png",
+          "next": "n14"
+        },
+        "n14": {
+          "speaker": "",
+          "text": "ユウスケさんはこちらを向いた。",
+          "character": null,
+          "background": "yusuke_confession_scarf.png",
+          "next": "n15"
+        },
+        "n15": {
+          "speaker": "ユウスケ",
+          "text": "お前が好きだ。これからも、一緒にいてくれないか。",
+          "choices": [
+            {
+              "text": "{pronoun}も好きです。",
+              "next": "good_a",
+              "affection": 3
+            },
+            {
+              "text": "ごめんなさい。友達でいたいです。",
+              "next": "normal_a",
+              "affection": 0
+            }
+          ]
+        },
+        "good_a": {
+          "speaker": "ユウスケ",
+          "text": "……そうか。ありがとう。",
+          "background": "yusuke_confession_scarf.png",
+          "next": "good_b"
+        },
+        "good_b": {
+          "speaker": "",
+          "text": "ユウスケさんは、どこか安心したように微笑んだ。",
+          "next": "good_end",
+          "background": "yusuke_good_scarf.png"
+        },
+        "good_end": {
+          "speaker": "ユウスケ",
+          "text": "これからも、よろしくな。",
+          "end": true,
+          "endingEvent": "good"
+        },
+        "normal_a": {
+          "speaker": "ユウスケ",
+          "text": "……そうか。",
+          "background": "yusuke_rejected_scarf.png",
+          "next": "normal_b"
+        },
+        "normal_b": {
+          "speaker": "ユウスケ",
+          "text": "無理にとは言わない。話を聞いてくれてありがとう。",
+          "next": "normal_end"
+        },
+        "normal_end": {
+          "speaker": "ユウスケ",
+          "text": "これからも、気軽に店に来てくれ。",
+          "end": true,
+          "endingEvent": "normal"
+        },
+        "scarf_q": {
+          "speaker": "{player}",
+          "text": "そのマフラー……もしかして、茂ですか？",
+          "next": "scarf_a"
+        },
+        "scarf_a": {
+          "speaker": "ユウスケ",
+          "text": "ああ。あのとき拾っておいた茂で作ったんだ。今度は正真正銘のマフラーだな。",
+          "next": "n1"
         }
       },
       "trigger": "other",
       "gapDays": 3,
-      "startHour": 17,
-      "durationMinutes": 90
-    },
-    "route_07": {
-      "start": "n0",
-      "trigger": "other",
-      "nodes": {
-        "n0": {
-          "location": "イタリアンレストラン",
-          "speaker": "ユウスケ",
-          "background": null,
-          "character": null,
-          "text": "これからも一緒にいたい。好きなんだ。",
-          "choices": [
-            {
-              "text": "付き合いたい",
-              "next": "end_good"
-            },
-            {
-              "text": "友達でいたい",
-              "next": "end_normal"
-            }
-          ]
-        },
-        "end_good": {
-          "location": "イタリアンレストラン",
-          "speaker": "",
-          "text": "二人は気持ちを確かめ合った。",
-          "end": true,
-          "endingEvent": "good"
-        },
-        "end_normal": {
-          "location": "イタリアンレストラン",
-          "speaker": "",
-          "text": "二人はこれからの関係について話した。",
-          "end": true,
-          "endingEvent": "normal"
-        }
-      },
-      "gapDays": 5,
       "startHour": 16,
-      "durationMinutes": 90
+      "durationMinutes": 65,
+      "chatHour": 14,
+      "chatMinute": 25
     }
   },
   "detective": {

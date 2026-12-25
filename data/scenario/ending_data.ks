@@ -43,7 +43,7 @@ TYRANO.kag.stat.f.ending_data = {
           "フェルトは新しい住まいを見つけた。",
           "引っ越しの日、胸ポケットからメルちゃんの顔が覗いている。",
           "フェルト：お世話になりました。また遊びにいらしてください。",
-          "二人で過ごした時間は、今も変わらず大切な思い出だった。",
+          "これからも、時々こうして会いに来ようと思った。",
           "メルちゃんと共に新しい家へ向かった。"
         ]
       },
@@ -135,12 +135,12 @@ TYRANO.kag.stat.f.ending_data = {
         "title": "ユウスケ — GOOD",
         "color": "#79b7a4",
         "symbol": "◇",
-        "background": null,
+        "background": "yusuke_good_scarf.png",
         "bgm": null,
         "paragraphs": [
+          "それから、仕事の合間に二人で過ごす時間が増えた。",
           "ユウスケ：今度は何を食べたい？",
-          "彼と過ごす時間が日常になった。",
-          "黒いマフラーは今日も首元にある。"
+          "何気ない日々が、二人にとって大切な時間になった。"
         ]
       },
       "normal": {
@@ -148,11 +148,11 @@ TYRANO.kag.stat.f.ending_data = {
         "title": "ユウスケ — NORMAL",
         "color": "#79b7a4",
         "symbol": "◇",
-        "background": null,
+        "background": "yusuke_rejected_scarf.png",
         "bgm": null,
         "paragraphs": [
-          "ユウスケ：そうか。これからも気軽に話してくれ。",
-          "時々、彼の店で食事をするようになった。"
+          "それからも、時々彼の店に食事をしに行った。",
+          "ユウスケさんは変わらず迎えてくれた。"
         ]
       },
       "bad": {
@@ -163,7 +163,7 @@ TYRANO.kag.stat.f.ending_data = {
         "background": null,
         "bgm": null,
         "paragraphs": [
-          "彼は失礼だと言って立ち去った。"
+          "あれ以来、ユウスケさんから連絡が来ることはなかった。"
         ]
       }
     }

@@ -370,7 +370,7 @@
     var manager = kag.nirSave;
 
     var fromTitle =
-        kag.nirSaveOrigin !== "mypage" && kag.nirSaveOrigin !== "kozin" && kag.nirSaveOrigin !== "realworld";
+        ["mypage","kozin","realworld","home","talk"].indexOf(kag.nirSaveOrigin) === -1;
 
     var mode = fromTitle ? "load" : "save";
     var exitAfterSave=false;
@@ -935,7 +935,7 @@
 
             fromTitle
                 ? (kag.nirSaveOrigin==="ending"?"ending.ks":"title.ks")
-                : (kag.nirSaveOrigin === "realworld" ? "realworld.ks" : kag.nirSaveOrigin === "kozin" ? "kozin.ks" : "mypage.ks")
+                : (kag.nirSaveOrigin === "realworld" ? "realworld.ks" : kag.nirSaveOrigin === "kozin" ? "kozin.ks" : kag.nirSaveOrigin === "talk" ? "talk.ks" : kag.nirSaveOrigin === "home" ? "home.ks" : "mypage.ks")
 
         );
 
