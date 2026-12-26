@@ -3126,9 +3126,42 @@ TYRANO.kag.stat.f.realworld_dialogues = {
         },
         "buy": {
           "speaker": "",
-          "text": "二人で店に入り、飲み物を選んだ。",
+          "text": "二人で店に入った。店内には他に客がほとんどいなかった。",
           "background": "convenience_store_night.png",
           "character": null,
+          "next": "buy_shelf"
+        },
+        "buy_shelf": {
+          "speaker": "",
+          "text": "飲み物売り場に向かい、ユウスケさんは二人分の飲み物を手に取った。",
+          "next": "buy_smalltalk"
+        },
+        "buy_smalltalk": {
+          "speaker": "ユウスケ",
+          "text": "この時間は空いていていいな。",
+          "character": "yusuke_normal.png",
+          "next": "buy_reply"
+        },
+        "buy_reply": {
+          "speaker": "{player}",
+          "text": "昼間とは雰囲気が違いますね。",
+          "next": "buy_register"
+        },
+        "buy_register": {
+          "speaker": "ユウスケ",
+          "text": "じゃあ、会計してくるよ。",
+          "next": "buy_thanks"
+        },
+        "buy_thanks": {
+          "speaker": "{player}",
+          "text": "ありがとうございます。",
+          "next": "buy_paid"
+        },
+        "buy_paid": {
+          "speaker": "",
+          "text": "ユウスケさんがレジで会計を済ませた。",
+          "character": null,
+          "elapsedMinutes": 14,
           "next": "n6"
         },
         "game_q": {

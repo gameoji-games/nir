@@ -251,6 +251,21 @@
     background:#36A66C;
 }
 
+/* KOZIN: use the existing call ID to switch only the visual theme. */
+.nir-call-page.nir-kozin-call {
+    background:linear-gradient(180deg,#263E30,#111312 65%);
+    --nir-call-settings-bg:#303E35;
+}
+.nir-kozin-call .nir-call-title,
+.nir-kozin-call .nir-call-status {color:#A2BAAC;}
+.nir-kozin-call .nir-call-wave span {background:#72D49B;}
+.nir-kozin-call .nir-call-audio {background:#303E35;color:#72D49B;}
+.nir-kozin-call .nir-call-dialogue,
+.nir-kozin-call .nir-call-choice {background:#202B25;}
+.nir-kozin-call .nir-call-speaker {color:#72D49B;}
+.nir-kozin-call .nir-call-choice {border-color:#58655D;}
+.nir-kozin-call .nir-call-choice:active {background:#356148;}
+
 </style>
 
 <div class="nir-call-page" data-nir-responsive="call">
@@ -285,7 +300,7 @@
 
     </div>
 
-    <button class="nir-call-settings" style="position:absolute;top:20px;right:20px;z-index:30;padding:12px;background:#2C3B50;color:white;border:0;border-radius:12px;font-size:22px">音声設定</button>
+    <button class="nir-call-settings" style="position:absolute;top:20px;right:20px;z-index:30;padding:12px;background:var(--nir-call-settings-bg,#2C3B50);color:white;border:0;border-radius:12px;font-size:22px">音声設定</button>
     <button class="nir-call-audio">
         音声 ON
     </button>
@@ -449,6 +464,9 @@
     }
 
     var page = $(".nir-call-page");
+    var isKozinCall = callId === "kozin_call";
+    page.toggleClass("nir-kozin-call",isKozinCall);
+    page.find(".nir-call-title").text(isKozinCall ? "KOZIN 音声通話" : "NIR 音声通話");
 
     var active = true;
 
